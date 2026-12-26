@@ -1,139 +1,76 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b55">
-<title>DRID HANOUT - محاكي الحانوت</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DRID HANOUT</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(#b9e5ff,#f7e6c6);color:#263238;min-height:100vh}
-header{background:#176b55;color:white;text-align:center;padding:14px;font-size:24px;font-weight:bold;position:relative}
-.home{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff35;border-radius:10px;padding:7px 10px;font-size:14px}
-main{max-width:900px;margin:auto;padding:14px}.panel{background:#fffdf5;border:3px solid #8b5a2b;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 0 #b88b58}
-.hidden{display:none}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.stat{background:#174f42;color:white;padding:9px 13px;border-radius:12px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.item{background:#fff;border:2px solid #dfc49a;border-radius:12px;padding:10px;text-align:center}
-.emoji{font-size:42px;display:block;margin:5px}.item button,button{background:#198754;color:white;border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{background:#999}.secondary{background:#2463a6}.danger{background:#b33}
-input{padding:12px;border:2px solid #b88b58;border-radius:10px;font-size:17px;width:min(100%,300px)}
-.customer{font-size:48px}.log{min-height:50px;background:#f2eadb;padding:10px;border-radius:10px;line-height:1.8}
-footer{text-align:center;color:#52635c;padding:12px;font-size:13px}
-@media(max-width:520px){header{font-size:18px;padding:16px 88px 16px 12px}.home{font-size:12px}.stats{justify-content:flex-start}.stat{flex:1 1 145px;text-align:center}}
+*{box-sizing:border-box}body{margin:0;background:#17231e;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow:hidden}
+#game{position:relative;width:100vw;height:100dvh;background:linear-gradient(#9ed9df 0 35%,#d6c7a2 35% 100%);overflow:hidden}
+.top{position:absolute;z-index:4;top:8px;left:8px;right:8px;display:flex;gap:7px;justify-content:space-between;flex-wrap:wrap}
+.pill{background:#17382eeb;border:2px solid #e7c77b;border-radius:13px;padding:8px 11px;font-weight:bold;font-size:13px;box-shadow:0 3px 0 #10231d}
+.shop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.backwall{position:absolute;top:17%;left:5%;width:90%;height:52%;background:linear-gradient(90deg,#f0d8a9,#f9e7c5 50%,#e8c995);border:10px solid #754b30;border-bottom-width:18px;box-shadow:inset 0 0 0 4px #fff4d6}
+.sign{position:absolute;top:12%;left:50%;transform:translateX(-50%);background:#1f6547;border:5px solid #e6c16d;border-radius:12px;padding:8px 25px;font-size:clamp(17px,4vw,28px);font-weight:900;white-space:nowrap}
+.shelf{position:absolute;top:31%;width:88%;left:6%;height:31%;display:flex;justify-content:space-around;align-items:stretch;gap:7px}
+.rack{flex:1;background:#98613b;border:5px solid #613a25;border-radius:5px;display:flex;flex-direction:column;justify-content:space-around;padding:5px;box-shadow:0 7px 0 #54331f}
+.rowgoods{display:flex;justify-content:space-around;align-items:center;border-bottom:5px solid #d6a66b;height:30%;font-size:clamp(18px,5vw,34px);filter:drop-shadow(0 3px 1px #49301e)}
+.counter{position:absolute;bottom:14%;left:10%;width:80%;height:17%;background:linear-gradient(#b77a45,#87502e);border:7px solid #613a25;border-radius:8px;box-shadow:0 9px 0 #482b1d}
+.counter:before{content:"";position:absolute;top:-24px;left:-3%;width:106%;height:25px;background:#e7bd7b;border:5px solid #75482c;border-radius:5px}
+.register{position:absolute;right:13%;top:-46px;background:#253d35;border:4px solid #d5b16a;border-radius:8px;padding:8px;font-size:22px}
+.player{position:absolute;bottom:31%;left:50%;transform:translateX(-50%);font-size:clamp(45px,12vw,75px);z-index:3;filter:drop-shadow(0 5px 2px #49301e);transition:left .12s linear,bottom .12s linear;touch-action:none}
+.customer{position:absolute;bottom:30%;font-size:clamp(42px,11vw,66px);z-index:2;transition:left 1s}
+.controls{position:absolute;bottom:12px;left:10px;right:10px;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-bottom:2px}.movePad{position:absolute;z-index:7;left:12px;bottom:105px;display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:44px 44px 44px;gap:4px;direction:ltr}.movePad button{padding:4px;font-size:20px;background:#1d6747;color:white;box-shadow:0 3px 0 #10432d;touch-action:none}.movePad .up{grid-column:2}.movePad .left{grid-column:1;grid-row:2}.movePad .down{grid-column:2;grid-row:2}.movePad .right{grid-column:3;grid-row:2}.moveHint{position:absolute;z-index:7;left:12px;bottom:250px;background:#17382eeb;border:1px solid #e9bd62;border-radius:10px;padding:6px 9px;font-size:11px}
+button{border:0;border-radius:13px;padding:12px 15px;font-weight:bold;font-size:14px;background:#e9bd62;color:#332313;box-shadow:0 4px 0 #9c6a2d}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9c6a2d}
+#message{position:absolute;z-index:6;bottom:85px;left:50%;transform:translateX(-50%);background:#17382eeb;border:1px solid #e9bd62;border-radius:12px;padding:9px 13px;white-space:nowrap;max-width:92%;font-size:13px}
+.overlay{position:absolute;inset:0;z-index:10;background:linear-gradient(135deg,#143d30f5,#17231ef7);display:flex;align-items:center;justify-content:center;padding:20px}
+.panel{width:min(440px,100%);background:#f3dfb5;color:#332313;border:7px solid #9d6b37;border-radius:24px;padding:24px;text-align:center;box-shadow:0 15px 35px #0008}
+.panel h1{margin:0 0 8px;font-size:clamp(28px,8vw,42px);color:#1c6042}.panel p{line-height:1.7}
+input{width:100%;padding:14px;border:2px solid #98613b;border-radius:12px;font-size:18px;text-align:center;margin:10px 0 15px}
+.panel button{width:100%;font-size:18px;background:#1d6747;color:white;box-shadow:0 4px 0 #10432d}
+.hidden{display:none!important}
+@media(min-width:700px){.backwall{width:70%;left:15%}.shelf{width:68%;left:16%}.counter{width:60%;left:20%}}
 </style>
 </head>
 <body>
-<header><a class="home" href="../../index.html">← القائمة</a>🏪 محاكي الحانوت — DRID GAMES</header>
-<main>
-<section id="start" class="panel" style="text-align:center">
-<h2>مرحبا بيك في حانوتك!</h2><p>اكتب اسمك وابدأ تسيير الحانوت وبيع المواد للزبائن.</p>
-<input id="playerName" maxlength="18" placeholder="اسم اللاعب" aria-label="اسم اللاعب">
-<p><button id="startButton">ابدأ اللعب ▶</button></p>
-</section>
-<section id="game" class="hidden">
-<div class="stats">
-<div class="stat">👤 <span id="name"></span></div>
-<div class="stat">💰 <span id="money">1000</span> دج</div>
-<div class="stat">⭐ <span id="rep">0</span></div>
-<div class="stat">⚡ الكهرباء: <span id="power">100</span>%</div>
+<div id="game">
+ <div class="top"><div class="pill">👤 <span id="playerName">صاحب الحانوت</span></div><div class="pill">💵 <span id="money">500</span> دج</div><div class="pill">📦 المخزون: <span id="stock">20</span></div><div class="pill">⭐ المستوى <span id="level">1</span></div></div>
+ <div class="shop">
+  <div class="backwall"></div><div class="sign">🏪 DRID HANOUT</div>
+  <div class="shelf">
+   <div class="rack"><div class="rowgoods">🍎 🍌 🍊</div><div class="rowgoods">🍅 🥔 🥕</div><div class="rowgoods">🥬 🧅 🫑</div></div>
+   <div class="rack"><div class="rowgoods">🥛 🧀 🥚</div><div class="rowgoods">🍞 🥐 🥖</div><div class="rowgoods">🧃 🥤 💧</div></div>
+   <div class="rack"><div class="rowgoods">🍚 🍝 🌾</div><div class="rowgoods">🫒 🛢️ 🧂</div><div class="rowgoods">🍪 🍫 🍬</div></div>
+  </div>
+  <div class="customer" id="customer" style="left:9%">🧑</div><div class="player">🧍</div>
+  <div class="counter"><div class="register">💳</div></div>
+ </div>
+ <div class="moveHint">تحرّك داخل المتجر بالأسهم أو أزرار الحركة</div>
+ <div class="movePad"><button class="up" onclick="movePlayer(0,1)" aria-label="فوق">⬆️</button><button class="left" onclick="movePlayer(-1,0)" aria-label="يسار">⬅️</button><button class="down" onclick="movePlayer(0,-1)" aria-label="أسفل">⬇️</button><button class="right" onclick="movePlayer(1,0)" aria-label="يمين">➡️</button></div>
+ <div id="message">مرحبا بك في حانوتك! استقبل الزبائن وبع السلع.</div>
+ <div class="controls">
+  <button onclick="serve()">🛍️ بيع للزبون (+35 دج)</button>
+  <button onclick="restock()">📦 شراء سلع (-100 دج)</button>
+  <button onclick="payBill()">⚡ دفع الكهرباء (-50 دج)</button>
+  <button onclick="upgrade()">🏪 تطوير الحانوت</button>
+ </div>
+ <div class="overlay" id="start">
+  <div class="panel"><div style="font-size:55px">🏪🛒</div><h1>DRID HANOUT</h1><p>محاكي الحانوت الجزائري<br>اكتب اسمك وابدأ تجارتك!</p><input id="nameInput" maxlength="18" placeholder="اكتب اسم اللاعب"><button onclick="startGame()">دخول إلى الحانوت ▶</button><p style="font-size:12px">نسخة مطوّرة: حركة داخل المتجر + بيع وشراء على الهاتف</p></div>
+ </div>
 </div>
-<div class="panel">
-<h2>🛒 رفوف الحانوت</h2><div id="shelves" class="grid"></div>
-</div>
-<div class="panel">
-<h2>🧺 شراء السلع من الممون</h2><div id="market" class="grid"></div>
-</div>
-<div class="panel" style="text-align:center">
-<h2>🧑‍🤝‍🧑 زبون جديد</h2><div class="customer" id="customer">🧔</div>
-<p id="request">الزبون راه يستنى...</p>
-<button id="serveButton">بيع للزبون</button>
-<button class="secondary" id="nextButton">زبون آخر</button>
-</div>
-<div class="panel">
-<h2>🧾 مصاريف الحانوت</h2><p>تقدر تخلص فاتورة الكهرباء باش تحافظ على الخدمة.</p>
-<button class="secondary" id="payButton">💡 خلّص الكهرباء (100 دج)</button>
-</div>
-<div class="panel"><h3>📋 سجل الحانوت</h3><div id="log" class="log">الحانوت فتح أبوابه! اشري السلع وابدأ البيع.</div></div>
-</section>
-</main>
-<footer>نسخة تجريبية قابلة للعب — DRID GAMES</footer>
 <script>
-const goods=[
- {id:'bread',name:'خبز',emoji:'🥖',buy:15,sell:25,stock:5},
- {id:'milk',name:'حليب',emoji:'🥛',buy:45,sell:60,stock:3},
- {id:'eggs',name:'بيض',emoji:'🥚',buy:30,sell:45,stock:4},
- {id:'water',name:'ماء',emoji:'🧴',buy:20,sell:35,stock:4},
- {id:'apple',name:'تفاح',emoji:'🍎',buy:25,sell:40,stock:3},
- {id:'cheese',name:'جبن',emoji:'🧀',buy:55,sell:75,stock:2}
-];
-let money=1000,rep=0,power=100,customer=null,player='';
-
-function startGame(){
- player=document.getElementById('playerName').value.trim()||'صاحب الحانوت';
- document.getElementById('name').textContent=player;
- document.getElementById('start').classList.add('hidden');
- document.getElementById('game').classList.remove('hidden');
- render();
- newCustomer();
-}
-function say(t){document.getElementById('log').textContent=t}
-function render(){
- document.getElementById('money').textContent=money;
- document.getElementById('rep').textContent=rep;
- document.getElementById('power').textContent=power;
- document.getElementById('shelves').innerHTML=goods.map(g=>`<div class="item"><span class="emoji">${g.emoji}</span><b>${g.name}</b><p>المخزون: ${g.stock}</p><small>سعر البيع: ${g.sell} دج</small></div>`).join('');
- document.getElementById('market').innerHTML=goods.map(g=>`<div class="item"><span class="emoji">${g.emoji}</span><b>${g.name}</b><p>شراء: ${g.buy} دج</p><button ${money<g.buy?'disabled':''} data-buy="${g.id}">اشري وحدة</button></div>`).join('');
- document.querySelectorAll('[data-buy]').forEach(button=>{
-  button.addEventListener('click',()=>buy(button.dataset.buy));
- });
-}
-function buy(id){
- let g=goods.find(x=>x.id===id);
- if(money<g.buy)return;
- money-=g.buy;
- g.stock++;
- render();
- say('شريت '+g.name+' وخزّنتها في الرف.');
-}
-function newCustomer(){
- let available=goods.filter(g=>g.stock>0);
- if(!available.length){
-  customer=null;
-  document.getElementById('request').textContent='الرفوف فارغة! اشري سلع من الممون.';
-  document.getElementById('customer').textContent='🧍';
-  return;
- }
- let g=available[Math.floor(Math.random()*available.length)];
- customer=g;
- document.getElementById('customer').textContent=['🧔','👩','👨‍🦱','👵','🧑'][Math.floor(Math.random()*5)];
- document.getElementById('request').textContent='الزبون حاب يشري: '+g.emoji+' '+g.name+' — '+g.sell+' دج.';
-}
-function serve(){
- if(!customer){say('ماكانش زبون أو السلعة سالات.');return}
- if(customer.stock<=0){say('السلعة سالات من المخزون!');newCustomer();return}
- customer.stock--;
- money+=customer.sell;
- rep++;
- power=Math.max(0,power-2);
- let sold=customer.name;
- render();
- say('بعت '+sold+' بنجاح! دخلتلك الدراهم.');
- newCustomer();
-}
-function payElectricity(){
- if(money<100){say('ما عندكش دراهم كفاية لخلّص الكهرباء.');return}
- money-=100;
- power=100;
- render();
- say('خلّصت فاتورة الكهرباء. الحانوت راه يخدم مليح!');
-}
-
-document.getElementById('startButton').addEventListener('click',startGame);
-document.getElementById('serveButton').addEventListener('click',serve);
-document.getElementById('nextButton').addEventListener('click',newCustomer);
-document.getElementById('payButton').addEventListener('click',payElectricity);
-document.getElementById('playerName').addEventListener('keydown',event=>{
- if(event.key==='Enter')startGame();
-});
+let cash=500,stock=20,level=1,served=0,name="صاحب الحانوت",billDue=false;
+let playerX=50,playerY=31;
+const $=id=>document.getElementById(id);
+function updatePlayer(){const p=document.querySelector(".player");p.style.left=playerX+"%";p.style.bottom=playerY+"%";}
+function movePlayer(dx,dy){if($("start").classList.contains("hidden")===false)return;playerX=Math.max(8,Math.min(92,playerX+dx*3.5));playerY=Math.max(20,Math.min(62,playerY+dy*3));updatePlayer();}
+function update(){ $("money").textContent=cash;$("stock").textContent=stock;$("level").textContent=level;$("playerName").textContent=name; }
+function say(t){$("message").textContent=t}
+function startGame(){name=$("nameInput").value.trim()||"صاحب الحانوت";$("start").classList.add("hidden");update();updatePlayer();say("مرحبا "+name+"! تقدر تتحرك داخل المتجر وتخدم.");}
+function serve(){if(stock<1){say("المخزون سالى! اشري سلع جديدة.");return}stock--;cash+=35;served++;update();say("بعت سلعة للزبون وربحت 35 دج!");$("customer").textContent=["🧑","👩","👨","👵","🧔"][served%5];$("customer").style.left=(8+(served%5)*17)+"%";if(served%5===0){cash+=50;update();say("ممتاز! 5 زبائن، مكافأة 50 دج.");}}
+function restock(){if(cash<100){say("ما عندكش دراهم كافية لشراء السلع.");return}cash-=100;stock+=12;update();say("شريت 12 سلعة جديدة وحطّيتها في الرفوف.");}
+function payBill(){if(cash<50){say("ما عندكش ما يكفي لدفع الكهرباء.");return}cash-=50;update();say("خلصت فاتورة الكهرباء. الحانوت منوّر! 💡");}
+function upgrade(){let cost=level*250;if(cash<cost){say("تطوير الحانوت يكلف "+cost+" دج. زيد بيع للزبائن.");return}cash-=cost;level++;update();say("مبروك! طوّرت الحانوت للمستوى "+level+" 🎉");}
+update();
 </script>
-</body>
-</html>
+</body></html>
