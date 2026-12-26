@@ -27,7 +27,9 @@ footer{text-align:center;color:#52635c;padding:12px;font-size:13px}
 <section id="start" class="panel" style="text-align:center">
 <h2>مرحبا بيك في حانوتك!</h2><p>اكتب اسمك وابدأ تسيير الحانوت وبيع المواد للزبائن.</p>
 <input id="playerName" maxlength="18" placeholder="اسم اللاعب" aria-label="اسم اللاعب">
-<p><button id="startButton">ابدأ اللعب ▶</button></p>
+<p><button id="startButton">ابدأ لعبة جديدة ▶</button></p>
+<p><button id="continueButton" class="secondary hidden">تابع اللعب المحفوظ ↩</button></p>
+<p id="saveNotice" aria-live="polite"></p>
 </section>
 <section id="game" class="hidden">
 <div class="stats">
@@ -65,15 +67,58 @@ const goods=[
  {id:'apple',name:'تفاح',emoji:'🍎',buy:25,sell:40,stock:3},
  {id:'cheese',name:'جبن',emoji:'🧀',buy:55,sell:75,stock:2}
 ];
+const initialStocks=goods.map(g=>g.stock);
+const SAVE_KEY='drid-hanout-save';
 let money=1000,rep=0,power=100,customer=null,player='';
 
 function startGame(){
+ money=1000;rep=0;power=100;customer=null;
+ goods.forEach((g,index)=>g.stock=initialStocks[index]);
  player=document.getElementById('playerName').value.trim()||'صاحب الحانوت';
  document.getElementById('name').textContent=player;
  document.getElementById('start').classList.add('hidden');
  document.getElementById('game').classList.remove('hidden');
  render();
  newCustomer();
+}
+function readSave(){
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(!raw)return null;
+  const saved=JSON.parse(raw);
+  const valid=saved&&typeof saved.player==='string'&&Number.isSafeInteger(saved.money)&&saved.money>=0&&Number.isSafeInteger(saved.rep)&&saved.rep>=0&&Number.isSafeInteger(saved.power)&&saved.power>=0&&saved.power<=100&&Array.isArray(saved.stocks)&&saved.stocks.length===goods.length&&saved.stocks.every((stock,index)=>stock.id===goods[index].id&&Number.isSafeInteger(stock.count)&&stock.count>=0)&&
+   (saved.customer===null||goods.some(g=>g.id===saved.customer));
+  if(valid)return saved;
+  document.getElementById('saveNotice').textContent='تعذر قراءة الحفظ المحفوظ؛ ابدأ لعبة جديدة لحفظ تقدم جديد.';
+ }catch(error){
+  document.getElementById('saveNotice').textContent='تعذر تحميل التقدم المحفوظ من هذا الجهاز.';
+ }
+ return null;
+}
+function saveGame(){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify({
+   player,money,rep,power,customer:customer?.id??null,
+   stocks:goods.map(g=>({id:g.id,count:g.stock}))
+  }));
+ }catch(error){
+  document.getElementById('saveNotice').textContent='تعذر حفظ تقدمك على هذا الجهاز.';
+  say('تعذر حفظ تقدمك على هذا الجهاز.');
+ }
+}
+function continueGame(){
+ const saved=readSave();
+ if(!saved)return;
+ player=saved.player;money=saved.money;rep=saved.rep;power=saved.power;
+ saved.stocks.forEach((stock,index)=>goods[index].stock=stock.count);
+ customer=goods.find(g=>g.id===saved.customer&&g.stock>0)||null;
+ document.getElementById('name').textContent=player;
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('game').classList.remove('hidden');
+ render();
+ if(customer){
+  document.getElementById('request').textContent='الزبون حاب يشري: '+customer.emoji+' '+customer.name+' — '+customer.sell+' دج.';
+ }else newCustomer();
 }
 function say(t){document.getElementById('log').textContent=t}
 function render(){
@@ -85,6 +130,7 @@ function render(){
  document.querySelectorAll('[data-buy]').forEach(button=>{
   button.addEventListener('click',()=>buy(button.dataset.buy));
  });
+ saveGame();
 }
 function buy(id){
  let g=goods.find(x=>x.id===id);
@@ -93,6 +139,7 @@ function buy(id){
  g.stock++;
  render();
  say('شريت '+g.name+' وخزّنتها في الرف.');
+ saveGame();
 }
 function newCustomer(){
  let available=goods.filter(g=>g.stock>0);
@@ -100,12 +147,14 @@ function newCustomer(){
   customer=null;
   document.getElementById('request').textContent='الرفوف فارغة! اشري سلع من الممون.';
   document.getElementById('customer').textContent='🧍';
+  saveGame();
   return;
  }
  let g=available[Math.floor(Math.random()*available.length)];
  customer=g;
  document.getElementById('customer').textContent=['🧔','👩','👨‍🦱','👵','🧑'][Math.floor(Math.random()*5)];
  document.getElementById('request').textContent='الزبون حاب يشري: '+g.emoji+' '+g.name+' — '+g.sell+' دج.';
+ saveGame();
 }
 function serve(){
  if(!customer){say('ماكانش زبون أو السلعة سالات.');return}
@@ -125,15 +174,18 @@ function payElectricity(){
  power=100;
  render();
  say('خلّصت فاتورة الكهرباء. الحانوت راه يخدم مليح!');
+ saveGame();
 }
 
 document.getElementById('startButton').addEventListener('click',startGame);
+document.getElementById('continueButton').addEventListener('click',continueGame);
 document.getElementById('serveButton').addEventListener('click',serve);
 document.getElementById('nextButton').addEventListener('click',newCustomer);
 document.getElementById('payButton').addEventListener('click',payElectricity);
 document.getElementById('playerName').addEventListener('keydown',event=>{
  if(event.key==='Enter')startGame();
 });
+if(readSave())document.getElementById('continueButton').classList.remove('hidden');
 </script>
 </body>
 </html>
