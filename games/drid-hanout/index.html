@@ -38,10 +38,17 @@ const urls=[
 'https://unpkg.com/three@0.152.2/build/three.min.js'
 ];
 const hint=document.getElementById('hint');
+const playButton=document.getElementById('play');
+let gameReady=false,requestedStart=false;
+function beginPlay(){
+ if(!gameReady){requestedStart=true;hint.textContent='⏳ اللعبة راهي تحمّل، اضغط مرة أخرى بعد لحظات';return;}
+ if(window.__startHanout) window.__startHanout();
+}
+playButton.addEventListener('click',beginPlay);
 function load(i){
  if(i>=urls.length){hint.textContent='محرك 3D ما تحمّلش. شغّل الإنترنت وعاود افتح الصفحة.';document.getElementById('play').disabled=true;return;}
  const s=document.createElement('script');s.src=urls[i];
- s.onload=()=>{try{startGame()}catch(e){hint.textContent='خطأ في اللعبة: '+e.message;console.error(e)}};
+ s.onload=()=>{try{startGame();gameReady=true;hint.textContent='استعمل العصا للتحرك والأزرار للتفاعل';if(requestedStart)beginPlay()}catch(e){hint.textContent='تعذر تشغيل اللعبة: '+(e&&e.message?e.message:'خطأ غير معروف')+' — حدّث الصفحة وحاول مجدداً';playButton.disabled=false;console.error('DRID HANOUT start error',e)}};
  s.onerror=()=>load(i+1);document.head.appendChild(s);
 }
 function startGame(){
@@ -105,7 +112,7 @@ function setJoy(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=
 joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.setPointerCapture(pointer);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)setJoy(e)});
 function endJoy(){pointer=null;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel',endJoy);
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.getElementById('play').onclick=()=>{active=true;document.getElementById('start').style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا')};
+window.__startHanout=()=>{if(active)return;active=true;document.getElementById('start').style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا')};
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(active){
 let ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
 const speed=3.1;
