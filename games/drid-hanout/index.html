@@ -24,7 +24,7 @@ button{border:0;border-radius:14px;padding:13px 16px;background:#f4b942;color:#2
 </head>
 <body>
 <div id="game"></div>
-<div id="hud"><div class="pill">🏪 DRID HANOUT 3D</div><div class="pill">💰 <span id="money">500</span> دج</div><div class="pill">📦 <span id="stock">12</span></div></div>
+<div id="hud"><div class="pill">🏪 DRID HANOUT 3D</div><div class="pill">💰 <span id="money">500</span> دج</div><div class="pill">📦 <span id="stock">20</span></div></div>
 <div id="hint">أنت بائع الحانوت • تحرّك بالعصا • بيع للزبائن واشري السلع</div>
 <div id="joystick"><div id="stick"></div></div>
 <div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
@@ -39,17 +39,62 @@ const urls=[
 ];
 const hint=document.getElementById('hint');
 const playButton=document.getElementById('play');
-let gameReady=false,requestedStart=true;
-function beginPlay(){
- if(!gameReady){requestedStart=true;hint.textContent='⏳ اللعبة راهي تحمّل، اضغط مرة أخرى بعد لحظات';return;}
- if(window.__startHanout) window.__startHanout();
+let gameReady=false,requestedStart=false;
+function beginPlay(e){
+ if(e){e.preventDefault();e.stopPropagation();}
+ if(gameReady && typeof window.__startHanout==='function'){
+   try{
+     window.__startHanout();
+     playButton.disabled=false;
+     return;
+   }catch(err){
+     console.error('DRID HANOUT play error',err);
+     hint.textContent='وقع خطأ عند بدء اللعبة. أعد تحميل الصفحة.';
+   }
+ }
+ requestedStart=true;
+ playButton.disabled=false;
+ playButton.textContent='⏳ جاري تجهيز اللعبة...';
+ hint.textContent='اللعبة تتحمّل. خليك في الصفحة واضغط مرة أخرى بعد لحظات.';
 }
 playButton.addEventListener('click',beginPlay);
+playButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch' && !gameReady) beginPlay(e);
+},{passive:false});
 function load(i){
- if(i>=urls.length){hint.textContent='محرك 3D ما تحمّلش. شغّل الإنترنت وعاود افتح الصفحة.';document.getElementById('play').disabled=true;return;}
- const s=document.createElement('script');s.src=urls[i];
- s.onload=()=>{try{startGame();gameReady=true;hint.textContent='استعمل العصا للتحرك والأزرار للتفاعل';if(requestedStart)beginPlay()}catch(e){hint.textContent='تعذر تشغيل اللعبة: '+(e&&e.message?e.message:'خطأ غير معروف')+' — حدّث الصفحة وحاول مجدداً';playButton.disabled=false;console.error('DRID HANOUT start error',e)}};
- s.onerror=()=>load(i+1);document.head.appendChild(s);
+ if(i>=urls.length){
+   hint.textContent='تعذر تحميل محرك 3D. تأكد من الإنترنت ثم أعد تحميل الصفحة.';
+   playButton.disabled=false;
+   playButton.textContent='إعادة المحاولة ↻';
+   requestedStart=false;
+   playButton.onclick=()=>location.reload();
+   return;
+ }
+ const script=document.createElement('script');
+ let settled=false;
+ const fallback=()=>{if(settled)return;settled=true;clearTimeout(timer);script.remove();load(i+1)};
+ const timer=setTimeout(fallback,9000);
+ script.src=urls[i];
+ script.onload=()=>{
+   if(settled)return;settled=true;clearTimeout(timer);
+   try{
+     if(!window.THREE)throw new Error('محرك 3D غير متاح');
+     startGame();
+     gameReady=true;
+     hint.textContent='استعمل العصا للتحرك والأزرار للتفاعل';
+     playButton.disabled=false;
+     playButton.textContent='ابدأ اللعب ▶';
+     if(requestedStart)beginPlay();
+   }catch(e){
+     hint.textContent='تعذر تشغيل اللعبة: '+(e&&e.message?e.message:'خطأ غير معروف');
+     playButton.disabled=false;
+     playButton.textContent='إعادة المحاولة ↻';
+     playButton.onclick=()=>location.reload();
+     console.error('DRID HANOUT start error',e);
+   }
+ };
+ script.onerror=fallback;
+ document.head.appendChild(script);
 }
 function startGame(){
 const root=document.getElementById('game');
@@ -104,15 +149,15 @@ function orderItem(i){const item=catalogue[i];if(deliveryAt){say('استنى ح�
 let pendingDelivery=0;
 document.getElementById('buy').onclick=()=>{shop.style.display='flex'};
 document.getElementById('closeShop').onclick=()=>{shop.style.display='none'};
-function spawnDelivery(){const crate=new THREE.Group(),wood=mat(0xb87939),dark=mat(0x71431f);const base=new THREE.Mesh(new THREE.BoxGeometry(1.05,.72,.9),wood);base.castShadow=true;crate.add(base);for(let y of [-.2,.2]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.08,.07,.93),dark);stripe.position.y=y;crate.add(stripe)}crate.position.set((Math.random()-.5)*3,.42,9.2+deliveryBoxes.length*1.2);scene.add(crate);crate.userData.product=pendingDelivery;crate.userData.quantity=5;deliveryBoxes.push(crate)}
-function collectDelivery(){const collected=new Map();for(let i=deliveryBoxes.length-1;i>=0;i--){const crate=deliveryBoxes[i];if(Math.hypot(player.position.x-crate.position.x,player.position.z-crate.position.z)<1.8){const product=crate.userData.product,quantity=crate.userData.quantity||5;collected.set(product,(collected.get(product)||0)+quantity);scene.remove(crate);deliveryBoxes.splice(i,1)}}if(collected.size){for(const [product,quantity] of collected){inventory[product].qty+=quantity;stock+=quantity}const details=[...collected].map(([product,quantity])=>inventory[product].name+' ×'+quantity).join('، ');say('جمعت البضاعة: '+details);renderManagement();return true}return false}
-document.getElementById('interact').onclick=()=>{if(!collectDelivery())interact()};
+function spawnDelivery(){const crate=new THREE.Group(),wood=mat(0xb87939),dark=mat(0x71431f);const base=new THREE.Mesh(new THREE.BoxGeometry(1.05,.72,.9),wood);base.castShadow=true;crate.add(base);for(let y of [-.2,.2]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.08,.07,.93),dark);stripe.position.y=y;crate.add(stripe)}crate.position.set((Math.random()-.5)*3,.42,9.2+deliveryBoxes.length*1.2);scene.add(crate);crate.userData.product=pendingDelivery;deliveryBoxes.push(crate)}
+function collectDelivery(){let got=0;for(let i=deliveryBoxes.length-1;i>=0;i--){if(Math.hypot(player.position.x-deliveryBoxes[i].position.x,player.position.z-deliveryBoxes[i].position.z)<1.8){scene.remove(deliveryBoxes[i]);deliveryBoxes.splice(i,1);got++}}if(got){for(let n=0;n<got;n++){const idx=deliveryBoxes.length?0:pendingDelivery;inventory[pendingDelivery].qty+=5;stock+=5}say('جمعت الصندوق! زادت 5 وحدات من '+inventory[pendingDelivery].name);renderManagement()}else say('روح للشارع قدام الحانوت واجمع الصندوق')}
+document.getElementById('interact').onclick=()=>{if(deliveryBoxes.length)collectDelivery();else interact()};
 const joyEl=document.getElementById('joystick'),stick=document.getElementById('stick');let pointer=null;
 function setJoy(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=43;if(len>max){dx=dx/len*max;dy=dy/len*max}joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}
 joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.setPointerCapture(pointer);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)setJoy(e)});
 function endJoy(){pointer=null;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel',endJoy);
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-window.__startHanout=()=>{if(active)return;active=true;document.getElementById('start').style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا')};
+window.__startHanout=()=>{if(active)return true;active=true;const startLayer=document.getElementById('start');if(startLayer)startLayer.style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا');return true};
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(active){
 let ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
 const speed=3.1;
