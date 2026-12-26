@@ -39,7 +39,7 @@ const urls=[
 ];
 const hint=document.getElementById('hint');
 const playButton=document.getElementById('play');
-let gameReady=false,requestedStart=false;
+let gameReady=false,requestedStart=true;
 function beginPlay(){
  if(!gameReady){requestedStart=true;hint.textContent='⏳ اللعبة راهي تحمّل، اضغط مرة أخرى بعد لحظات';return;}
  if(window.__startHanout) window.__startHanout();
