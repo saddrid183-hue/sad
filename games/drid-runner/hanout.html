@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي الحانوت - DRID</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(#b9e5ff,#f7e6c6);color:#263238}
+header{background:#176b55;color:white;text-align:center;padding:14px;font-size:24px;font-weight:bold}
+header a{display:inline-block;margin-top:8px;color:#fff4bb;font-size:14px}
+main{max-width:900px;margin:auto;padding:14px}.panel{background:#fffdf5;border:3px solid #8b5a2b;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 0 #b88b58}
+.hidden{display:none}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.stat{background:#174f42;color:white;padding:9px 13px;border-radius:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.item{background:#fff;border:2px solid #dfc49a;border-radius:12px;padding:10px;text-align:center}
+.emoji{font-size:42px;display:block;margin:5px}.item button,button{background:#198754;color:white;border:0;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{background:#999}.secondary{background:#2463a6}.danger{background:#b33}
+input{padding:12px;border:2px solid #b88b58;border-radius:10px;font-size:17px;width:min(100%,300px)}
+.customer{font-size:48px}.log{min-height:50px;background:#f2eadb;padding:10px;border-radius:10px;line-height:1.8}
+footer{text-align:center;color:#52635c;padding:12px;font-size:13px}
+</style></head>
+<body>
+<header>🏪 محاكي الحانوت — DRID GAMES<br><a href="index.html">العودة إلى DRID RUNNER 🏃</a></header>
+<main>
+<section id="start" class="panel" style="text-align:center">
+<h2>مرحبا بيك في حانوتك!</h2><p>اكتب اسمك وابدأ تسيير الحانوت وبيع المواد للزبائن.</p>
+<input id="playerName" maxlength="18" placeholder="اسم اللاعب">
+<p><button onclick="startGame()">ابدأ اللعب ▶</button></p>
+</section>
+<section id="game" class="hidden">
+<div class="stats">
+<div class="stat">👤 <span id="name"></span></div><div class="stat">💰 <span id="money">1000</span> دج</div>
+<div class="stat">⭐ <span id="rep">0</span></div><div class="stat">⚡ الكهرباء: <span id="power">100</span>%</div>
+</div>
+<div class="panel">
+<h2>🛒 رفوف الحانوت</h2><div id="shelves" class="grid"></div>
+</div>
+<div class="panel">
+<h2>🧺 شراء السلع من الممون</h2><div id="market" class="grid"></div>
+</div>
+<div class="panel" style="text-align:center">
+<h2>🧑‍🤝‍🧑 زبون جديد</h2><div class="customer" id="customer">🧔</div>
+<p id="request">الزبون راه يستنى...</p><button onclick="serve()">بيع للزبون</button>
+<button class="secondary" onclick="newCustomer()">زبون آخر</button>
+</div>
+<div class="panel">
+<h2>🧾 مصاريف الحانوت</h2><p>تقدر تخلص فاتورة الكهرباء باش تحافظ على الخدمة.</p>
+<button class="secondary" onclick="payElectricity()">💡 خلّص الكهرباء (100 دج)</button>
+</div>
+<div class="panel"><h3>📋 سجل الحانوت</h3><div id="log" class="log">الحانوت فتح أبوابه! اشري السلع وابدأ البيع.</div></div>
+</section>
+</main><footer>نسخة تجريبية قابلة للعب — DRID GAMES</footer>
+<script>
+const goods=[
+ {id:'bread',name:'خبز',emoji:'🥖',buy:15,sell:25,stock:5},
+ {id:'milk',name:'حليب',emoji:'🥛',buy:45,sell:60,stock:3},
+ {id:'eggs',name:'بيض',emoji:'🥚',buy:30,sell:45,stock:4},
+ {id:'water',name:'ماء',emoji:'🧴',buy:20,sell:35,stock:4},
+ {id:'apple',name:'تفاح',emoji:'🍎',buy:25,sell:40,stock:3},
+ {id:'cheese',name:'جبن',emoji:'🧀',buy:55,sell:75,stock:2}
+];
+let money=1000,rep=0,power=100,customer=null,player='';
+function startGame(){player=document.getElementById('playerName').value.trim()||'صاحب الحانوت';document.getElementById('name').textContent=player;document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render();newCustomer()}
+function say(t){document.getElementById('log').textContent=t}
+function render(){
+ document.getElementById('money').textContent=money;document.getElementById('rep').textContent=rep;document.getElementById('power').textContent=power;
+ document.getElementById('shelves').innerHTML=goods.map(g=>`<div class="item"><span class="emoji">${g.emoji}</span><b>${g.name}</b><p>المخزون: ${g.stock}</p><small>سعر البيع: ${g.sell} دج</small></div>`).join('');
+ document.getElementById('market').innerHTML=goods.map(g=>`<div class="item"><span class="emoji">${g.emoji}</span><b>${g.name}</b><p>شراء: ${g.buy} دج</p><button ${money<g.buy?'disabled':''} onclick="buy('${g.id}')">اشري وحدة</button></div>`).join('');
+}
+function buy(id){let g=goods.find(x=>x.id===id);if(money<g.buy)return;money-=g.buy;g.stock++;render();say('شريت '+g.name+' وخزّنتها في الرف.')}
+function newCustomer(){let available=goods.filter(g=>g.stock>0);if(!available.length){customer=null;document.getElementById('request').textContent='الرفوف فارغة! اشري سلع من الممون.';return}
+ let g=available[Math.floor(Math.random()*available.length)];customer=g;document.getElementById('customer').textContent=['🧔','👩','👨‍🦱','👵','🧑'][Math.floor(Math.random()*5)];document.getElementById('request').textContent='الزبون حاب يشري: '+g.emoji+' '+g.name+' — '+g.sell+' دج.'}
+function serve(){if(!customer){say('ماكانش زبون أو السلعة سالات.');return}if(customer.stock<=0){say('السلعة سالات من المخزون!');newCustomer();return}customer.stock--;money+=customer.sell;rep++;power=Math.max(0,power-2);let sold=customer.name;render();say('بعت '+sold+' بنجاح! دخلتلك الدراهم.');newCustomer()}
+function payElectricity(){if(money<100){say('ما عندكش دراهم كفاية لخلّص الكهرباء.');return}money-=100;power=100;render();say('خلّصت فاتورة الكهرباء. الحانوت راه يخدم مليح!')}
+</script></body></html>
