@@ -25,10 +25,10 @@ button{border:0;border-radius:14px;padding:13px 16px;background:#f4b942;color:#2
 <body>
 <div id="game"></div>
 <div id="hud"><div class="pill">🏪 DRID HANOUT 3D</div><div class="pill">💰 <span id="money">500</span> دج</div><div class="pill">📦 <span id="stock">20</span></div></div>
-<div id="hint">تجوّل بين الرفوف • اقترب من الصندوق واضغط تفاعل لفتحه</div>
+<div id="hint">تجوّل بين الرفوف • قرّب للكمبيوتر واضغط تفاعل</div>
 <div id="joystick"><div id="stick"></div></div>
 <div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
-<div id="toast"></div><button id="openPayment" style="position:fixed;right:12px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
+<div id="toast"></div><div id="pcScreenUI" style="display:none;position:fixed;inset:0;z-index:15;background:#061018ed;color:white;align-items:center;justify-content:center;padding:16px"><div style="width:min(360px,100%);background:#0f4c3a;border:8px solid #1d2730;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center"><h2 style="margin:0;color:#ffd36c">🖥️ كمبيوتر الحانوت</h2><button id="pcPay">💳 الحساب والدفع</button><button id="pcStock">📦 المخزن والأسعار</button><button id="pcBuy">🛒 شراء بضاعة</button><button id="pcClose" style="background:#d9e4e8">إطفاء الشاشة</button></div></div><button id="openPayment" style="position:fixed;left:172px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت. هز الصندوق وحطو في الرف.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
 <div id="start"><div id="panel"><h1>DRID HANOUT</h1><p>محاكي الحانوت الجزائري بتقنية 3D<br>تجوّل داخل المحل، اشترِ السلع وخدم الزبائن.</p><input id="name" maxlength="16" placeholder="اكتب اسمك" value="DRID"><button id="play">ابدأ اللعب ▶</button></div></div>
 <script>
 (function(){
@@ -81,7 +81,7 @@ function load(i){
      if(!window.THREE)throw new Error('محرك 3D غير متاح');
      startGame();
      gameReady=true;
-     hint.textContent='استعمل العصا للتحرك والأزرار للتفاعل';
+     hint.textContent='قرّب للكمبيوتر واضغط تفاعل ولا المسو';
      playButton.disabled=false;
      playButton.textContent='ابدأ اللعب ▶';
      if(requestedStart)beginPlay();
@@ -109,7 +109,11 @@ box(4,.8,.18,0,3.2,-6.78,0x176b55);
 function shelf(x,z,colors){box(1,2.4,.45,x,1.2,z,0x80502e);for(const y of [.55,1.2,1.85]){box(1.08,.1,.62,x,y,z+.12,0xd29a58);for(let i=0;i<4;i++)box(.17,.27,.18,x-.36+i*.24,y+.18,z+.08,colors[(i+Math.floor(y*2))%colors.length])}}
 for(const z of [-4.8,-2.1,.6,3.3]){shelf(-5.9,z,[0xe84d3d,0xf3b735,0x4c9a54,0x478ac7]);shelf(5.9,z,[0x4c9a54,0xf3b735,0xc95b39,0x478ac7])}
 for(const z of [-2.6,1.2]){box(3.5,1.45,.65,0,.75,z,0x87552f);for(const y of [.55,1.15]){box(3.65,.1,.78,0,y,z,0xd39a54);for(let i=0;i<10;i++)box(.22,.28,.24,-1.5+i*.33,y+.18,z,[0xe94d3d,0xefa92f,0x529b50,0x4886bd][i%4])}}
-box(2.2,1.1,.9,3.9,.55,-4.9,0x75452b);box(.5,.35,.45,3.6,1.25,-4.85,0x263c43);box(.32,.08,.25,3.6,1.47,-4.85,0x56c9b0);
+box(2.2,1.1,.9,3.9,.55,-4.9,0x75452b);const pc=[box(.34,.04,.24,3.9,1.12,-5.1,0x1d2730),box(.08,.24,.06,3.9,1.24,-5.12,0x1d2730),box(1,.64,.07,3.9,1.66,-5.1,0x1d2730),box(.66,.04,.24,3.82,1.12,-4.68,0xdfe5e8),box(.12,.05,.17,4.37,1.125,-4.68,0xdfe5e8)];
+const pcCanvas=document.createElement('canvas');pcCanvas.width=256;pcCanvas.height=160;const pcTex=new THREE.CanvasTexture(pcCanvas);pcTex.colorSpace=THREE.SRGBColorSpace;
+const pcScreen=new THREE.Mesh(new THREE.PlaneGeometry(.92,.56),new THREE.MeshBasicMaterial({map:pcTex}));pcScreen.position.set(3.9,1.66,-5.06);scene.add(pcScreen);pc.push(pcScreen);
+let pcText='';function drawPc(n){const t=n?'زبائن ينتظرون: '+n:'مرحبا';if(t===pcText)return;pcText=t;const g=pcCanvas.getContext('2d');g.fillStyle=n?'#8a5a10':'#0f4c3a';g.fillRect(0,0,256,160);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('DRID PC',128,58);g.font='bold 22px Arial';g.fillText(t,128,108);pcTex.needsUpdate=true}
+drawPc(0);
 box(1.25,2.5,.7,-3.8,1.25,-5.9,0x9bb9c4);box(1.1,2.25,.08,-3.8,1.3,-5.5,0x4c91a8);for(const y of [.65,1.3,1.95])box(1.05,.06,.1,-3.8,y,-5.42,0xd9edf0);
 box(2.6,.05,1.2,0,.02,6.1,0x397c65);
 const player=new THREE.Group();scene.add(player);
@@ -156,17 +160,18 @@ function updateCustomers(dt){
  if(customerSpawn>11&&customers.length<5){customerSpawn=0;makeCustomer()}
  for(let i=customers.length-1;i>=0;i--){
   const c=customers[i];c.t+=dt;
-  const destinations=[new THREE.Vector3(-4.9,0,-2.1),new THREE.Vector3(3.8,0,-4.6),new THREE.Vector3(0,0,8.8)];
+  const destinations=[new THREE.Vector3(-4.9,0,-2.1),new THREE.Vector3(3.8,0,-3.7),new THREE.Vector3(0,0,8.8)];
   const dest=destinations[Math.min(c.phase,2)];
   const dx=dest.x-c.g.position.x,dz=dest.z-c.g.position.z,d=Math.hypot(dx,dz);
   if(d>.22){const step=Math.min(d,dt*(c.phase===2?1.55:1.15));c.g.position.x+=dx/d*step;c.g.position.z+=dz/d*step;c.g.rotation.y=Math.atan2(dx,dz)}
   else if(c.phase===0){c.phase=1;c.t=0;c.item=inventory.find(x=>x.onShelf&&x.qty>0)||null;c.total=c.item?c.item.price:0;say('🛒 زبون وصل لصندوق الحساب. افتح شاشة الدفع.')}
   else if(c.phase===2&&d<=.22){scene.remove(c.g);customers.splice(i,1);document.getElementById('customerCount').textContent=customers.length;say('👋 الزبون خرج من الحانوت')}
  }
- if(paymentScreen.style.display==='flex')renderPayment();
+ const n=customers.filter(c=>c.phase===1).length;drawPc(n);
+ if(n!==shownQueue&&paymentScreen.style.display==='flex')renderPayment();
 }
 function renderPayment(){
- const waiting=customers.filter(c=>c.phase===1);const q=document.getElementById('paymentQueue');q.innerHTML='';
+ const waiting=customers.filter(c=>c.phase===1);shownQueue=waiting.length;const q=document.getElementById('paymentQueue');q.innerHTML='';
  waiting.forEach((c,i)=>{const b=document.createElement('button');b.textContent='زبون '+(i+1);b.className=c===selectedCustomer?'selected':'';b.onclick=()=>{selectedCustomer=c;renderPayment()};q.appendChild(b)});
  if(!selectedCustomer||!waiting.includes(selectedCustomer))selectedCustomer=waiting[0]||null;
  const info=document.getElementById('paymentItems');const total=document.getElementById('paymentTotal');
@@ -183,17 +188,19 @@ function completePayment(method){
 }
 function renderManagement(){const el=document.getElementById('productList');if(!el)return;el.innerHTML='';inventory.forEach((p,i)=>{const row=document.createElement('div');row.className='productRow';const name=document.createElement('div');name.textContent=p.name+' | مخزون: '+p.qty+(p.onShelf?' | معروض':' | بالمخزن');const price=document.createElement('input');price.type='number';price.min='1';price.value=p.price;price.setAttribute('aria-label','السعر');price.onchange=()=>{p.price=Math.max(1,Number(price.value)||1);price.value=p.price};const b=document.createElement('button');b.textContent=p.onShelf?'نحي من الرف':'حط في الرف';b.style.background=p.onShelf?'#d97958':'#53b878';b.onclick=()=>{if(!p.onShelf&&p.qty<1){say('ما عندكش '+p.name+' في المخزن');return}p.onShelf=!p.onShelf;say(p.onShelf?'تحطت السلعة في الرف':'تنحات السلعة من الرف');renderManagement()};row.append(name,price,b);el.appendChild(row)})}
 document.getElementById('manage').onclick=()=>{renderManagement();document.getElementById('management').style.display='flex'};document.getElementById('closeManagement').onclick=()=>document.getElementById('management').style.display='none';
-let money=500,stock=0,active=false,joy={x:0,y:0},toastTimer,deliveryAt=0,deliveryBoxes=[]; const paymentScreen=document.getElementById('paymentScreen');let selectedCustomer=null;document.getElementById('openPayment').onclick=()=>{paymentScreen.style.display='flex';renderPayment()};document.getElementById('closePayment').onclick=()=>paymentScreen.style.display='none';document.getElementById('payCash').onclick=()=>completePayment('cash');document.getElementById('payCard').onclick=()=>completePayment('card');
+let money=500,stock=0,active=false,joy={x:0,y:0},toastTimer,deliveryAt=0,deliveryBoxes=[]; const paymentScreen=document.getElementById('paymentScreen');let selectedCustomer=null,shownQueue=0;document.getElementById('openPayment').onclick=()=>{paymentScreen.style.display='flex';renderPayment()};document.getElementById('closePayment').onclick=()=>paymentScreen.style.display='none';document.getElementById('payCash').onclick=()=>completePayment('cash');document.getElementById('payCard').onclick=()=>completePayment('card');
 const moneyEl=document.getElementById('money'),stockEl=document.getElementById('stock');
 function say(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',1800)}
 function nearest(){let best=null,dist=99;for(const t of targets){const d=Math.hypot(player.position.x-t.x,player.position.z-t.z);if(d<dist){dist=d;best=t}}return dist<2.1?best:null}
-function interact(){const t=nearest();if(!t){say('اقترب من الرف أو صندوق الحساب');return}if(t.label==='صندوق الحساب'){const item=inventory.find(x=>x.onShelf&&x.qty>0);if(item){money+=item.price;item.qty--;stock=Math.max(0,stock-1);say('بعت '+item.name+' بـ'+item.price+' دج');renderManagement()}else say('الرفوف فارغة! حط السلع من المخزن')}else say('أنت قرب '+t.label+' • اضغط شراء بضاعة')}
+function interact(){const t=nearest();if(!t){say('اقترب من الرف أو صندوق الحساب');return}if(t.label==='صندوق الحساب')openPc();
+ else say('أنت قرب '+t.label+' • اضغط شراء بضاعة')}
+function openPc(){joy.x=joy.y=0;document.getElementById('pcScreenUI').style.display='flex'}
 function buy(){if(money<100){say('ما عندكش دراهم كافية');return}money-=100;stock+=5;say('شريت 5 سلع بـ100 دج')}
 const shop=document.getElementById('shop'),goods=document.getElementById('goods'),delivery=document.getElementById('delivery');
 const catalogue=[['🥛 حليب',45],['🍞 خبز',25],['🥤 مشروبات',60],['🍎 فواكه',55],['🍚 أرز',70],['🧀 جبن',65],['🥫 مصبرات',50],['🍪 بسكويت',40],['🧴 زيت',95],['🥚 بيض',50]];
 const inventory=catalogue.map((p,i)=>({name:p[0],buy:p[1],price:Math.round(p[1]*1.3),qty:i<4?3:0,onShelf:i<4}));
 stock=inventory.reduce((a,p)=>a+p.qty,0);
-catalogue.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[0]+'\\n'+item[1]+' دج';b.onclick=()=>orderItem(i);goods.appendChild(b)});
+catalogue.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[0]+'\n'+item[1]+' دج';b.onclick=()=>orderItem(i);goods.appendChild(b)});
 function orderItem(i){const item=catalogue[i];if(deliveryAt){say('استنى حتى يوصل الطلب الحالي');return}if(money<item[1]){say('ما عندكش دراهم كافية');return}money-=item[1];pendingDelivery=i;deliveryAt=performance.now()+20000;shop.style.display='none';say('طلبت '+item[0]+'! التوصيل راه في الطريق')}
 let pendingDelivery=0;
 document.getElementById('buy').onclick=()=>{shop.style.display='flex'};
@@ -207,29 +214,52 @@ function spawnDelivery(){
  crate.userData.product=pendingDelivery;crate.userData.opened=false;
  scene.add(crate);deliveryBoxes.push(crate);
 }
-function openNearbyCrate(){
- let found=-1,best=99;
+let carried=null;
+const slots=[];for(const z of [-4.8,-2.1,.6,3.3])for(const x of [-5.9,5.9])slots.push({x,z,y:2.6,item:-1});for(const z of [-2.6,1.2])slots.push({x:0,z,y:1.6,item:-1});
+const shown={};
+function pickCrate(){
+ let found=-1,best=2.2;
  deliveryBoxes.forEach((c,i)=>{const d=Math.hypot(player.position.x-c.position.x,player.position.z-c.position.z);if(d<best){best=d;found=i}});
- if(found<0||best>2.2){say('روح للشارع قدام الحانوت واقترب من الصندوق');return}
- const crate=deliveryBoxes[found],idx=crate.userData.product,item=catalogue[idx];
- const modal=document.getElementById('crateModal');
- document.getElementById('crateInfo').textContent='داخل الصندوق: '+item[0]+' • 5 وحدات. افتحو باش تزيد السلعة للمخزن.';
- document.getElementById('openCrate').onclick=()=>{
-  inventory[idx].qty+=5;stock+=5;scene.remove(crate);deliveryBoxes.splice(found,1);
-  modal.style.display='none';say('✅ فتحت الصندوق! زادت 5 وحدات من '+item[0]);renderManagement();
- };
- modal.style.display='flex';
+ if(found<0)return false;
+ carried=deliveryBoxes.splice(found,1)[0];scene.remove(carried);player.add(carried);carried.position.set(0,1,.7);carried.scale.setScalar(.65);
+ say('📦 هزّيت صندوق '+catalogue[carried.userData.product][0]+'. ديه لشي رف واضغط تفاعل');return true;
+}
+function productDisplay(i){
+ const g=new THREE.Group();
+ for(let k=0;k<5;k++){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.28,.2),mat([0xf5f5f0,0xd9a35b,0x3f8fd0,0xd94b3d,0xe9dfc0,0xf2d25a,0x9aa7ad,0xb9773f,0xc9b52f,0xead2b0][i]));m.position.x=-.42+k*.21;g.add(m)}
+ const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#14202d';x.fillRect(0,0,256,64);x.fillStyle='#fff';x.font='bold 30px Arial';x.textAlign='center';x.fillText(catalogue[i][0],128,43);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));sp.scale.set(1.1,.28,1);sp.position.y=.42;g.add(sp);scene.add(g);return g;
+}
+function placeCrate(){
+ let slot=null,best=1.8;
+ for(const q of slots){const d=Math.hypot(player.position.x-q.x,player.position.z-q.z);if(d<best){best=d;slot=q}}
+ if(!slot){say('قرّب لشي رف باش تحط السلعة');return}
+ const i=carried.userData.product;
+ if(slot.item>=0&&slot.item!==i&&inventory[slot.item].qty>0&&inventory[slot.item].onShelf){say('هاد الرف فيه '+inventory[slot.item].name+'، شوف رف آخر');return}
+ for(const q of slots)if(q.item===i)q.item=-1;
+ if(slot.item>=0&&shown[slot.item])shown[slot.item].visible=false;
+ slot.item=i;shown[i]=shown[i]||productDisplay(i);shown[i].position.set(slot.x,slot.y,slot.z+.1);
+ inventory[i].qty+=5;inventory[i].onShelf=true;player.remove(carried);carried=null;
+ say('✅ حطّيت '+catalogue[i][0]+' فالرف');renderManagement();
 }
 document.getElementById('closeCrate').onclick=()=>document.getElementById('crateModal').style.display='none';
 document.getElementById('interact').onclick=()=>{
- if(deliveryBoxes.length && player.position.z>6.5)openNearbyCrate();
- else interact();
+ if(carried)placeCrate();
+ else if(!pickCrate())interact();
 };
 const joyEl=document.getElementById('joystick'),stick=document.getElementById('stick');let pointer=null;
 function setJoy(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=43;if(len>max){dx=dx/len*max;dy=dy/len*max}joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}
 joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.setPointerCapture(pointer);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)setJoy(e)});
 function endJoy(){pointer=null;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel',endJoy);
-const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')interact()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '&&!e.repeat&&active){e.preventDefault();document.getElementById('interact').click()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const pcUI=document.getElementById('pcScreenUI');
+const fromPc=fn=>()=>{pcUI.style.display='none';fn()};
+document.getElementById('pcPay').onclick=fromPc(()=>{paymentScreen.style.display='flex';renderPayment()});
+document.getElementById('pcStock').onclick=fromPc(()=>document.getElementById('manage').click());
+document.getElementById('pcBuy').onclick=fromPc(()=>document.getElementById('shop').style.display='flex');
+document.getElementById('pcClose').onclick=fromPc(()=>{});
+const ray=new THREE.Raycaster();
+renderer.domElement.addEventListener('click',e=>{if(!active)return;ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),camera);if(!ray.intersectObjects(pc).length)return;const t=nearest();if(t&&t.label==='صندوق الحساب')openPc();else say('قرّب للكونطوار باش تستعمل الكمبيوتر')});
 window.__startHanout=()=>{if(active)return true;active=true;const startLayer=document.getElementById('start');if(startLayer)startLayer.style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا');return true};
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(active){
 let ix=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
@@ -241,7 +271,7 @@ const sideLimit=inShop?5.18:6;
 const nextX=Math.max(-sideLimit,Math.min(sideLimit,player.position.x+ix*speed*dt));
 player.position.x=nextX;player.position.z=nextZ;
 if(l>.08)player.rotation.y=Math.atan2(ix,iz);
-moneyEl.textContent=money;stockEl.textContent=inventory.reduce((a,p)=>a+p.qty,0);stock=inventory.reduce((a,p)=>a+p.qty,0);updateCustomers(dt);
+moneyEl.textContent=money;stockEl.textContent=inventory.reduce((a,p)=>a+p.qty,0);stock=inventory.reduce((a,p)=>a+p.qty,0);updateCustomers(dt);for(const i in shown)shown[i].visible=inventory[i].onShelf&&inventory[i].qty>0;
 if(deliveryAt){const left=Math.max(0,Math.ceil((deliveryAt-now)/1000));delivery.textContent='🚚 التوصيل يصل بعد '+left+' ثانية';delivery.style.display='block';if(left===0){deliveryAt=0;delivery.style.display='none';spawnDelivery();say('وصلت البضاعة! الصندوق راه في الشارع قدام الحانوت')}}
 const desired=new THREE.Vector3(player.position.x,4.3,player.position.z+5.8);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(player.position.x,1,player.position.z-1);
 }renderer.render(scene,camera)}
