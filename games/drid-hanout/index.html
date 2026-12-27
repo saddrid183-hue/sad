@@ -25,7 +25,7 @@ button{border:0;border-radius:14px;padding:13px 16px;background:#f4b942;color:#2
 <body>
 <div id="game"></div>
 <div id="hud"><div class="pill">🏪 DRID HANOUT 3D</div><div class="pill">💰 <span id="money">500</span> دج</div><div class="pill">📦 <span id="stock">20</span></div></div>
-<div id="hint">تجوّل بين الرفوف • قرّب للكمبيوتر واضغط تفاعل</div>
+<div id="hint">تحكّم بالشخصية من الخلف • تجوّل وحطّ البضاعة في الرفوف</div>
 <div id="joystick"><div id="stick"></div></div>
 <div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
 <div id="toast"></div><button id="openSign" style="position:fixed;top:152px;right:12px;z-index:5;background:#fff"></button><div id="pcScreenUI" style="display:none;position:fixed;inset:0;z-index:15;background:#061018ed;color:white;align-items:center;justify-content:center;padding:16px"><div style="width:min(360px,100%);background:#0f4c3a;border:8px solid #1d2730;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center"><h2 style="margin:0;color:#ffd36c">🖥️ كمبيوتر الحانوت</h2><button id="pcPay">💳 الحساب والدفع</button><button id="pcStock">📦 المخزن والأسعار</button><button id="pcBuy">🛒 شراء بضاعة</button><div id="pcStats" style="background:#0007;border-radius:10px;padding:10px;line-height:1.8;text-align:right"></div><button id="pcOpen">🚪 افتح / أغلق الحانوت</button><button id="pcClose" style="background:#d9e4e8">إطفاء الشاشة</button></div></div><button id="openPayment" style="position:fixed;left:172px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت. هز الصندوق وحطو في الرف.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
@@ -154,33 +154,7 @@ for(let ix=-6;ix<=6;ix++)for(let iz=-6;iz<=6;iz++){
  const tile=new THREE.Mesh(new THREE.BoxGeometry(.98,.012,.98),((ix+iz)&1)?tileMat1:tileMat2);
  tile.position.set(ix*1.02,-.006,iz*1.02);tile.receiveShadow=true;scene.add(tile);
 }
-// واجهات المنتجات الملونة بعلامات تجارية خيالية قابلة للقراءة داخل اللعبة.
-function packLabel(title,color,sub){
- const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');
- const grad=g.createLinearGradient(0,0,256,256);grad.addColorStop(0,color);grad.addColorStop(1,'#f5e7bd');g.fillStyle=grad;g.fillRect(0,0,256,256);
- g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(18,22,220,75,16);g.fill();
- g.fillStyle='#193b39';g.font='bold 30px Arial';g.textAlign='center';g.fillText(title,128,68);
- g.fillStyle='#fff';g.font='bold 20px Arial';g.fillText(sub,128,151);
- g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(128,205,30,0,Math.PI*2);g.fill();
- g.fillStyle=color;g.font='bold 18px Arial';g.fillText('DRID',128,212);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
-}
-const productTypes=[['JUICE','#d94136','FRESH'],['MILK','#e8e4d7','DAILY'],['RICE','#e5b63d','1 KG'],['PASTA','#df8c36','500 G'],['SODA','#2786c5','COOL'],['COFFEE','#67402b','AROMA'],['SOAP','#55a8a0','CLEAN'],['BISCUIT','#bb7a37','SWEET']];
-const productTextures=productTypes.map(p=>packLabel(...p));
-for(const x of [-5.9,5.9])for(const z of [-4.8,-2.1,.6,3.3]){
- for(let row=0;row<3;row++)for(let j=0;j<5;j++){
-  const xx=x-.49+j*.245, yy=.42+row*.7;
-  const idx=(j+row*3+Math.round((z+5)*2))%productTextures.length;
-  const front=new THREE.Mesh(new THREE.PlaneGeometry(.145,.16),new THREE.MeshBasicMaterial({map:productTextures[idx],transparent:false}));
-  front.position.set(xx,yy+.19,z+.224);scene.add(front);
- }
- // شريط سعر أمام كل طبقة رف
- for(let row=0;row<3;row++){
-  const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.fillStyle='#f7f1d8';g.fillRect(0,0,128,48);g.fillStyle='#1d292d';g.font='bold 22px Arial';g.textAlign='center';g.fillText((25+row*15)+' DA',64,32);
-  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-  const tag=new THREE.Mesh(new THREE.PlaneGeometry(.55,.18),new THREE.MeshBasicMaterial({map:tx}));tag.position.set(x, .42+row*.7, z+.445);scene.add(tag);
- }
-}
+// الأرفف تبقى فارغة في البداية؛ تظهر البضاعة فقط بعد وضع الصناديق.
 // لوحات أقسام المتجر فوق الرفوف
 function wallSign(text,x,z,color){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,512,128);g.strokeStyle='#f5e7c2';g.lineWidth=8;g.strokeRect(5,5,502,118);g.fillStyle='white';g.textAlign='center';g.font='bold 54px Arial';g.fillText(text,256,82);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(2.3,.58),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,3.05,z);scene.add(m)}
 wallSign('DRINKS & JUICE',-5.9,-6.82,'#176c91');wallSign('GROCERY',5.9,-6.82,'#a64b36');
@@ -224,7 +198,7 @@ doorPanel.position.set(.66,1.24,0);doorPanel.castShadow=true;doorHinge.add(doorP
 const doorKnob=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),mat(0xe5bd59));doorKnob.position.set(1.17,1.18,.07);doorPanel.add(doorKnob);
 let doorOpen=0;
 function updateDoor(dt){
- const near=customers.some(c=>c.g.position.z>6.1);
+ const near=customers.some(c=>c.g.position.z>5.5 || (c.phase===2 && c.g.position.z>4.5));
  const target=near?1:0;doorOpen+=(target-doorOpen)*Math.min(1,dt*4);
  doorHinge.rotation.y=-doorOpen*1.25;
 }
@@ -258,16 +232,16 @@ for(const x of [-.17,.17]){
  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.48,5,10),pantsMat);leg.position.set(x,.43,0);leg.castShadow=true;player.add(leg);
  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.13,.34),shoeMat);shoe.position.set(x,.105,.075);player.add(shoe);
 }
-player.position.set(0,0,4.5);player.rotation.y=Math.PI;player.visible=false;
+player.position.set(0,0,4.5);player.rotation.y=Math.PI;player.visible=true;
 const targets=[{x:3.9,z:-4.8,label:'صندوق الحساب'},{x:-5.8,z:-2.1,label:'رف السلع'},{x:0,z:-2.6,label:'الرف الأوسط'},{x:-3.8,z:-5.7,label:'الثلاجة'}];
 // زبائن أوضح: يدخلون، يتسوقون، يحاسبون، ثم يخرجون من الباب؛ لا يختفون فجأة.
 const customers=[];let customerSpawn=0;
 const people=[
-{n:'الشيخ قدور',top:0xf2eee2,leg:0xf2eee2,hat:0xb3262d,beard:0xdddddd,robe:1,s:1,say:['السلام عليكم يا وليدي','بكري كانت بدورو!','الله يخلف، نهارك مبروك']},
-{n:'خالتي زهرة',top:0x7a3f8f,leg:0x5a2d6b,scarf:0xf0c9d4,robe:1,s:.95,say:['صباح الخير يا ولدي','غالي بزاف هادشي!','سلم على يماك']},
-{n:'سمير الحومة',top:0x1f9d55,leg:0x16202a,hat:0x1b4fb5,brim:1,s:1.05,say:['واش خويا، لاباس؟','زيدني كريدي... غير نضحك','صحا خو']},
-{n:'عمي رابح',top:0x6b7f95,leg:0x40372f,moustache:1,fat:1.35,s:1.05,say:['وين راك يا مول الحانوت','زربني، القهوة تبرد!','تهلا فروحك']},
-{n:'أمين الصغير',top:0xf2b62c,leg:0x2b5f9e,s:.72,say:['عمو، كاين الحلوى؟','ماما قالتلي ما تنساش الصرف','باي باي!']}];
+{n:'الشيخ قدور',hair:0x77716a,top:0xf2eee2,leg:0xf2eee2,hat:0xb3262d,beard:0xdddddd,robe:1,s:1,say:['السلام عليكم يا وليدي','بكري كانت بدورو!','الله يخلف، نهارك مبروك']},
+{n:'خالتي زهرة',hair:0x4b3028,top:0x7a3f8f,leg:0x5a2d6b,scarf:0xf0c9d4,robe:1,s:.95,say:['صباح الخير يا ولدي','غالي بزاف هادشي!','سلم على يماك']},
+{n:'سمير الحومة',hair:0x30251f,top:0x1f9d55,leg:0x16202a,hat:0x1b4fb5,brim:1,s:1.05,say:['واش خويا، لاباس؟','زيدني كريدي... غير نضحك','صحا خو']},
+{n:'عمي رابح',hair:0x51463d,top:0x6b7f95,leg:0x40372f,moustache:1,fat:1.35,s:1.05,say:['وين راك يا مول الحانوت','زربني، القهوة تبرد!','تهلا فروحك']},
+{n:'أمين الصغير',hair:0x39291f,top:0xf2b62c,leg:0x2b5f9e,s:.72,say:['عمو، كاين الحلوى؟','ماما قالتلي ما تنساش الصرف','باي باي!']}];
 let nextPerson=0;
 function bubble(g,text){
  if(g.userData.b){g.remove(g.userData.b);g.userData.b.material.map.dispose();g.userData.b.material.dispose()}
@@ -276,22 +250,54 @@ function bubble(g,text){
 }
 function makeCustomer(){
  const p=people[nextPerson++%people.length],g=new THREE.Group();
- const add=(geo,c,x,y,z,parent)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;(parent||g).add(m);return m};
- const ball=r=>new THREE.SphereGeometry(r,16,12),bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d),skin=0xd29a6e,f=p.fat||1;
- const limbs=[];
- for(const x of [-.13,.13]){const l=new THREE.Group();l.position.set(x,.5,0);g.add(l);add(bx(.17,.48,.19),p.leg,0,-.23,0,l);add(bx(.2,.11,.3),0x30251f,0,-.45,.05,l);limbs.push(l)}
- add(new THREE.CylinderGeometry(.24*f,(p.robe?.42:.29)*f,p.robe?.9:.65,14),p.top,0,p.robe?.77:.83,0);
- for(const x of [-1,1]){const arm=new THREE.Group();arm.position.set(x*(.3*f),1.1,0);g.add(arm);add(bx(.12,.4,.13),p.top,0,-.18,0,arm);add(ball(.075),skin,0,-.43,0,arm);limbs.push(arm)}
- add(ball(.33),skin,0,1.45,0);
- for(const x of [-.11,.11]){add(ball(.075),0xffffff,x,1.5,.28);add(ball(.035),0x171717,x,1.5,.35);add(bx(.13,.03,.04),0x30251f,x,1.6,.31)}
- add(ball(.075),0xbd7f58,0,1.42,.34);add(bx(.14,.035,.03),0x8a2f2f,0,1.29,.31);
- if(p.scarf){const h=add(ball(.37),p.scarf,0,1.52,-.07);h.scale.set(1.05,1.08,.92)}
- else add(new THREE.SphereGeometry(.34,16,10,0,Math.PI*2,0,Math.PI*.4),p.hat||0x30251f,0,1.5,-.02);
- if(p.brim)add(bx(.34,.04,.24),p.hat,0,1.69,.31);
- if(p.beard){const q=add(ball(.19),p.beard,0,1.22,.22);q.scale.set(1.15,.9,.6)}
- if(p.moustache)add(bx(.26,.07,.07),0x30251f,0,1.35,.33);
- g.scale.setScalar(p.s);g.position.set((Math.random()-.5)*.6,0,9);scene.add(g);
- g.userData={p,limbs,phase:-1,walk:0,x:0,z:9};
+ const add=(geo,c,x,y,z,parent)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||g).add(m);return m};
+ const ball=r=>new THREE.SphereGeometry(r,20,16),caps=(r,h)=>new THREE.CapsuleGeometry(r,h,6,12);
+ const skin=0xd29a6e,f=p.fat||1,limbs=[];
+ // جسم بملابس ذات شكل طبيعي بدلاً من الصناديق المسطحة
+ const torso=add(new THREE.CylinderGeometry(.25*f,.34*f,.72,20),p.top,0,.99,0);
+ torso.scale.z=.72;
+ add(caps(.105,.13),skin,0,1.43,0);
+ // الرأس والأذنان والوجه
+ add(ball(.255),skin,0,1.69,.015);
+ for(const x of [-.245,.245])add(ball(.065),skin,x,1.68,0);
+ for(const x of [-.09,.09]){
+  add(ball(.035),0xffffff,x,1.72,.224);
+  add(ball(.018),0x171717,x,1.72,.254);
+  add(ball(.035),0x49352d,x,1.81,.22);
+ }
+ add(ball(.045),0xbd7f58,0,1.64,.25);
+ add(new THREE.TorusGeometry(.055,.012,6,12,Math.PI),0x8a2f2f,0,1.57,.238);
+ // شعر وقبعة/غطاء رأس حسب الشخصية
+ if(p.scarf){
+  const hood=add(ball(.29),p.scarf,0,1.77,-.055);hood.scale.set(1.08,1.13,.88);
+  const drape=add(new THREE.ConeGeometry(.25,.48,16),p.scarf,0,1.37,-.12);drape.rotation.x=.08;
+ }else{
+  const hair=add(ball(.27),p.hair||0x51372c,0,1.84,-.075);hair.scale.set(1.04,.92,1.08);
+  if(p.hat){add(new THREE.CylinderGeometry(.19,.21,.13,18),p.hat,0,1.96,0);add(new THREE.CylinderGeometry(.29,.29,.035,18),p.hat,0,1.91,.04)}
+  if(p.beard){const beard=add(new THREE.ConeGeometry(.16,.24,14),p.beard,0,1.48,.13);beard.rotation.x=-.15}
+  if(p.moustache){add(ball(.075),0x30251f,-.065,1.59,.23);add(ball(.075),0x30251f,.065,1.59,.23)}
+ }
+ // الذراعان واليدان المتحركتان
+ for(const x of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(x*.29,1.25,0);g.add(arm);
+  const upper=add(caps(.085,.25),p.top,0,-.17,0,arm);upper.rotation.z=x*.10;
+  const fore=add(caps(.065,.23),skin,0,-.48,.015,arm);
+  add(ball(.07),skin,0,-.64,.035,arm);
+  limbs.push(arm);
+ }
+ // ساقان وحذاء
+ for(const x of [-1,1]){
+  const leg=new THREE.Group();leg.position.set(x*.13,.64,0);g.add(leg);
+  add(caps(.095,.38),p.leg,0,-.23,0,leg);
+  add(new THREE.BoxGeometry(.19,.12,.32),0x30251f,0,-.48,.075,leg);
+  limbs.push(leg);
+ }
+ // كيس تسوق واضح في يد الزبون
+ const bag=new THREE.Group();bag.position.set(.48,.68,.22);g.add(bag);
+ add(new THREE.BoxGeometry(.25,.32,.12),0xf0eee8,0,0,0,bag);
+ const handle=add(new THREE.TorusGeometry(.075,.012,6,16,Math.PI),0xbababa,0,.19,0,bag);handle.rotation.z=Math.PI;
+ g.scale.setScalar(p.s||1);g.position.set((Math.random()-.5)*.6,0,9);scene.add(g);
+ g.userData={p,limbs,phase:-1,walk:0,x:0,z:9,bag};
  customers.push({g,phase:0,t:0,product:Math.floor(Math.random()*catalogue.length)});
  document.getElementById('customerCount').textContent=customers.length;
  say('🚶 '+p.n+' دخل للحانوت');
@@ -308,12 +314,38 @@ function updateCustomers(dt){
  if(shopOpen&&customerSpawn>11&&customers.length<5){customerSpawn=0;makeCustomer()}
  for(let i=customers.length-1;i>=0;i--){
   const c=customers[i];c.t+=dt;
-  const destinations=[new THREE.Vector3(-4.9,0,-2.1),new THREE.Vector3(3.8,0,-3.7),new THREE.Vector3(0,0,8.8)];
-  const dest=destinations[Math.min(c.phase,2)];
+  const queueIndex=customers.filter(q=>q.phase===1).indexOf(c);
+  // الزبون يختار رفاً فيه سلعة معروضة فعلاً، ثم يتجه إلى صندوق الحساب.
+  if(c.phase===0&&!c.routeChosen){
+   const itemIndex=inventory.findIndex((it,idx)=>it.onShelf&&it.qty>0&&slots.some(s=>s.item===idx));
+   c.item=itemIndex>=0?inventory[itemIndex]:null;
+   c.total=c.item?c.item.price:0;
+   c.shelfTarget=itemIndex>=0?slots.find(s=>s.item===itemIndex):null;
+   c.routeChosen=true;
+   if(!c.shelfTarget)c.phase=1;
+  }
+  if(c.phase===3){
+   if(c.t>=2.2){c.phase=1;c.t=0;say('🛒 الزبون اختار سلعة وتوجّه لصندوق الحساب')}
+   continue;
+  }
+  let dest;
+  if(c.phase===0&&c.shelfTarget)dest=new THREE.Vector3(c.shelfTarget.x,0,c.shelfTarget.z+0.85);
+  else if(c.phase===0)dest=new THREE.Vector3(3.8,0,-3.7+Math.max(0,queueIndex)*1.0);
+  else if(c.phase===1)dest=new THREE.Vector3(3.8,0,-3.7+Math.max(0,queueIndex)*1.0);
+  else dest=new THREE.Vector3(0,0,11.5);
   const dx=dest.x-c.g.position.x,dz=dest.z-c.g.position.z,d=Math.hypot(dx,dz);
-  if(d>.22){const step=Math.min(d,dt*(c.phase===2?1.55:1.15));c.g.position.x+=dx/d*step;c.g.position.z+=dz/d*step;c.g.rotation.y=Math.atan2(dx,dz)}
-  else if(c.phase===0){c.phase=1;c.t=0;c.item=inventory.find(x=>x.onShelf&&x.qty>0)||null;c.total=c.item?c.item.price:0;say('🛒 زبون وصل لصندوق الحساب. افتح شاشة الدفع.')}
-  else if(c.phase===2&&d<=.22){scene.remove(c.g);customers.splice(i,1);document.getElementById('customerCount').textContent=customers.length;say('👋 الزبون خرج من الحانوت')}
+  if(d>.22){
+   const step=Math.min(d,dt*(c.phase===2?1.35:1.15));
+   c.g.position.x+=dx/d*step;c.g.position.z+=dz/d*step;c.g.rotation.y=Math.atan2(dx,dz);
+  } else if(c.phase===0&&c.shelfTarget){
+   c.phase=3;c.t=0;say('🛍️ '+c.g.userData.p.n+' راه يتفقد الرفوف العامرة');
+  } else if(c.phase===0){
+   c.phase=1;c.t=0;
+  } else if(c.phase===2&&d<=.22){
+   scene.remove(c.g);customers.splice(i,1);
+   document.getElementById('customerCount').textContent=customers.length;
+   say('👋 الزبون خرج من الحانوت');
+  }
  }
  updateDoor(dt);
  const n=customers.filter(c=>c.phase===1).length;drawPc(n);
@@ -418,7 +450,7 @@ function setJoy(e){const r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=
 joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.setPointerCapture(pointer);setJoy(e)});joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)setJoy(e)});
 function endJoy(){pointer=null;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel',endJoy);
 const sprintBtn=document.createElement('button');sprintBtn.id='sprintBtn';sprintBtn.textContent='🏃 ركض';sprintBtn.style.cssText='position:fixed;left:42px;bottom:190px;z-index:5;padding:12px 17px;border-radius:18px;touch-action:none';document.body.appendChild(sprintBtn);sprintBtn.addEventListener('pointerdown',e=>{e.preventDefault();sprinting=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>sprintBtn.addEventListener(ev,()=>sprinting=false));
-const lookZone=document.createElement('div');lookZone.id='lookZone';lookZone.style.cssText='position:fixed;right:0;top:0;width:55vw;height:65vh;z-index:2;touch-action:none;background:transparent';document.body.appendChild(lookZone);lookZone.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;lookPointer=e.pointerId;lastLookX=e.clientX;lookZone.setPointerCapture(lookPointer)});lookZone.addEventListener('pointermove',e=>{if(lookPointer===e.pointerId){cameraYaw-=(e.clientX-lastLookX)*.006;lastLookX=e.clientX}});function endLook(){lookPointer=null}lookZone.addEventListener('pointerup',endLook);lookZone.addEventListener('pointercancel',endLook);
+const lookZone=document.createElement('div');lookZone.id='lookZone';lookZone.style.cssText='position:fixed;right:0;top:0;width:50vw;height:78vh;z-index:2;touch-action:none;background:transparent';document.body.appendChild(lookZone);lookZone.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;lookPointer=e.pointerId;lastLookX=e.clientX;lookZone.setPointerCapture(lookPointer)});lookZone.addEventListener('pointermove',e=>{if(lookPointer===e.pointerId){cameraYaw-=(e.clientX-lastLookX)*.0045;lastLookX=e.clientX}});function endLook(){lookPointer=null}lookZone.addEventListener('pointerup',endLook);lookZone.addEventListener('pointercancel',endLook);
 const keys={};addEventListener('keydown',e=>{if(e.key==='Escape'){['shop','management','paymentScreen','pcScreenUI','crateModal'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});if(pendingCrate){deliveryBoxes.push(pendingCrate);pendingCrate=null;}}keys[e.key.toLowerCase()]=true;if(e.key===' '&&!e.repeat&&active){e.preventDefault();document.getElementById('interact').click()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const pcUI=document.getElementById('pcScreenUI');
 document.getElementById('pcOpen').onclick=()=>{signBtn.click();pcStats()};
@@ -460,12 +492,23 @@ function stand(){sitting=null;player.position.y=0}
 function sit(){const q=seats.find(q=>Math.hypot(player.position.x-q.x,player.position.z-q.z)<1);if(!q)return false;sitting=q;player.position.set(q.x,-.1,q.z);player.rotation.y=q.r;say(q===seats[0]?'قعدت فالكاسة. اضغط تفاعل للحاسوب':'قعدت ترتاح ☕');return true}
 // ملحقات الحاسوب
 cube(.22,.5,.45,4.82,1.35,-5,0x20262d);cube(.04,.04,.02,4.82,1.45,-4.765,0x39ff88);cube(.3,.2,.3,3.05,1.2,-4.75,0x333b44);cube(.18,.16,.02,3.05,1.36,-4.75,0xffffff);
-function canWalk(x,z){if(z<6.75)return Math.abs(x)<=5.18;if(z<=7.25)return Math.abs(x)<=.95;return Math.abs(x)<=16}
+function canWalk(x,z){
+ if(z<6.75 && Math.abs(x)>5.18)return false;
+ if(z>=6.75&&z<=7.25&&Math.abs(x)>.95)return false;
+ if(z>7.25&&Math.abs(x)>16)return false;
+ // Shelves are solid: prevent the player from walking through their frames.
+ if(z<6.75){
+  for(const sx of [-5.9,5.9])for(const sz of [-4.8,-2.1,.6,3.3]){
+   if(Math.abs(x-sx)<.92&&Math.abs(z-sz)<.72)return false;
+  }
+ }
+ return true;
+}
 function updateCity(dt){
  for(const c of cars){c.position.x+=c.userData.v*dt;if(c.position.x>36)c.position.x=-36;if(c.position.x<-36)c.position.x=36;c.rotation.y=c.userData.v<0?Math.PI:0}
  const near=[player,...customers.map(c=>c.g)].some(o=>Math.abs(o.position.x)<2.2&&Math.abs(o.position.z-7)<2);
  doors.forEach((d,i)=>{const t=(i?1:-1)*(near?1.75:.6);d.position.x+=(t-d.position.x)*Math.min(1,dt*7)});
- const o=player.position.z<6.9?.07:1;for(const m of fade){m.opacity=o;m.depthWrite=o===1}
+ for(const m of fade){m.opacity=1;m.depthWrite=true}
 }
 window.__startHanout=()=>{if(active)return true;active=true;const startLayer=document.getElementById('start');if(startLayer)startLayer.style.display='none';renderManagement();say('مرحبا بك في حانوتك! الزبائن راهم يبدؤوا يدخلوا');return true};
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(active){
@@ -478,7 +521,9 @@ if(canWalk(nx,player.position.z))player.position.x=nx;if(canWalk(player.position
 if(l>.08&&!sitting)player.rotation.y=Math.atan2(mx,mz);
 moneyEl.textContent=money;stockEl.textContent=inventory.reduce((a,p)=>a+p.qty,0);stock=inventory.reduce((a,p)=>a+p.qty,0);stockEl.textContent=stock;updateCustomers(dt);updateCity(dt);animatePeople(dt);for(const i in shown)shown[i].visible=inventory[i].onShelf&&inventory[i].qty>0;
 if(deliveryAt){const left=Math.max(0,Math.ceil((deliveryAt-now)/1000));delivery.textContent='🚚 التوصيل يصل بعد '+left+' ثانية';delivery.style.display='block';if(left===0){deliveryAt=0;delivery.style.display='none';spawnDelivery();say('وصلت البضاعة! الصندوق راه في الشارع قدام الحانوت')}}
-const dirX=Math.sin(cameraYaw),dirZ=Math.cos(cameraYaw);const desired=new THREE.Vector3(player.position.x,1.68,player.position.z);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(player.position.x+dirX*8,1.62,player.position.z+dirZ*8);
+const dirX=Math.sin(cameraYaw),dirZ=Math.cos(cameraYaw);const desired=new THREE.Vector3(player.position.x-dirX*5.0,player.position.y+3.15,player.position.z-dirZ*5.0);
+camera.position.lerp(desired,1-Math.pow(.001,dt));
+camera.lookAt(player.position.x,1.05,player.position.z);
 }renderer.render(scene,camera)}
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
