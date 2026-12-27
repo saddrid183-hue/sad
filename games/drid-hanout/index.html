@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>DRID HANOUT 3D</title>
+<title>DRID HANOUT 3D - Final Build</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;font-family:Arial,sans-serif;touch-action:none}
 #game{position:fixed;inset:0}canvas{display:block}
@@ -29,7 +29,7 @@ button{border:0;border-radius:14px;padding:13px 16px;background:#f4b942;color:#2
 <div id="joystick"><div id="stick"></div></div>
 <div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
 <div id="toast"></div><button id="openSign" style="position:fixed;top:152px;right:12px;z-index:5;background:#fff"></button><div id="pcScreenUI" style="display:none;position:fixed;inset:0;z-index:15;background:#061018ed;color:white;align-items:center;justify-content:center;padding:16px"><div style="width:min(360px,100%);background:#0f4c3a;border:8px solid #1d2730;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center"><h2 style="margin:0;color:#ffd36c">🖥️ كمبيوتر الحانوت</h2><button id="pcPay">💳 الحساب والدفع</button><button id="pcStock">📦 المخزن والأسعار</button><button id="pcBuy">🛒 شراء بضاعة</button><div id="pcStats" style="background:#0007;border-radius:10px;padding:10px;line-height:1.8;text-align:right"></div><button id="pcOpen">🚪 افتح / أغلق الحانوت</button><button id="pcClose" style="background:#d9e4e8">إطفاء الشاشة</button></div></div><button id="openPayment" style="position:fixed;left:172px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت. هز الصندوق وحطو في الرف.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
-<div id="start"><div id="panel"><h1>DRID HANOUT</h1><p>محاكي الحانوت الجزائري بتقنية 3D<br>تجوّل داخل المحل، اشترِ السلع وخدم الزبائن.</p><input id="name" maxlength="16" placeholder="اكتب اسمك" value="DRID"><button id="play">ابدأ اللعب ▶</button></div></div>
+<div id="start"><div id="panel"><h1>DRID HANOUT</h1><p>النسخة المطوّرة من محاكي الحانوت الجزائري 3D<br>تجوّل، رتّب السلع، استقبل الزبائن وأدِر صندوق الدفع.</p><input id="name" maxlength="16" placeholder="اكتب اسمك" value="DRID"><button id="play">ابدأ اللعب ▶</button></div></div>
 <script>
 (function(){
 const urls=[
@@ -99,14 +99,30 @@ function load(i){
 function startGame(){
 const root=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc7d8);scene.fog=new THREE.Fog(0x9bc7d8,26,65);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,100);camera.position.set(0,5,8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,120);camera.position.set(0,4.2,8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x667080,2));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-5,10,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
 function box(w,h,d,x,y,z,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 box(14,.25,14,0,-.14,0,0xd6c6a3);box(18,.18,16,0,-.28,14,0x555b60);box(18,.12,2,0,-.12,6.9,0xb6a98e);for(let x=-7;x<8;x+=3)box(.12,.03,1.2,x,-.12,12.7,0xf3d46a);box(14,4,.25,0,1.9,-7,0xf1dfbd);box(.25,4,14,-7,1.9,0,0xe8d4ad);box(.25,4,14,7,1.9,0,0xe8d4ad);
 box(4,.8,.18,0,3.2,-6.78,0x176b55);
-function shelf(x,z,colors){box(1,2.4,.45,x,1.2,z,0x80502e);for(const y of [.55,1.2,1.85]){box(1.08,.1,.62,x,y,z+.12,0xd29a58);for(let i=0;i<4;i++)box(.17,.27,.18,x-.36+i*.24,y+.18,z+.08,colors[(i+Math.floor(y*2))%colors.length])}}
+function shelf(x,z,colors){
+ // رف تجاري معدني متعدد الطبقات مع حافة أمامية وتفاصيل تثبيت
+ box(1.18,2.45,.12,x,1.22,z-.22,0x53616a);
+ for(const y of [.42,1.12,1.82]){
+  box(1.28,.075,.72,x,y,z+.04,0xc8cdd0);
+  box(1.28,.035,.07,x,y-.015,z+.405,0xe4e8e9);
+  for(let i=0;i<5;i++){
+   const xx=x-.49+i*.245, c=colors[(i+Math.floor(y*2))%colors.length];
+   const kind=(i+Math.floor(y*3))%4;
+   if(kind===0){box(.18,.34,.2,xx,y+.205,z+.12,c);box(.15,.035,.205,xx,y+.39,z+.12,0xf4e6c6)}
+   else if(kind===1){const can=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.31,16),mat(c));can.position.set(xx,y+.19,z+.12);can.castShadow=true;scene.add(can);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.077,.077,.025,16),mat(0xd9dfe2));cap.position.set(xx,y+.355,z+.12);scene.add(cap)}
+   else if(kind===2){const bottle=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(.07,.085,.25,14),mat(c));body.position.y=.15;bottle.add(body);const neck=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.09,12),mat(c));neck.position.y=.32;bottle.add(neck);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.035,12),mat(0xf4f0dc));lid.position.y=.385;bottle.add(lid);bottle.position.set(xx,y,z+.12);scene.add(bottle)}
+   else {box(.19,.29,.19,xx,y+.18,z+.12,c);box(.19,.05,.195,xx,y+.31,z+.12,0xf7e6b6)}
+  }
+ }
+ for(const xx of [x-.57,x+.57])box(.07,2.5,.08,xx,1.23,z-.19,0x34434c);
+}
 for(const z of [-4.8,-2.1,.6,3.3]){shelf(-5.9,z,[0xe84d3d,0xf3b735,0x4c9a54,0x478ac7]);shelf(5.9,z,[0x4c9a54,0xf3b735,0xc95b39,0x478ac7])}
 for(const z of [-2.6,1.2]){box(3.5,1.45,.65,0,.75,z,0x87552f);for(const y of [.55,1.15]){box(3.65,.1,.78,0,y,z,0xd39a54);for(let i=0;i<10;i++)box(.22,.28,.24,-1.5+i*.33,y+.18,z,[0xe94d3d,0xefa92f,0x529b50,0x4886bd][i%4])}}
 box(2.2,1.1,.9,3.9,.55,-4.9,0x75452b);const pc=[box(.34,.04,.24,3.9,1.12,-5.1,0x1d2730),box(.08,.24,.06,3.9,1.24,-5.12,0x1d2730),box(1,.64,.07,3.9,1.66,-5.1,0x1d2730),box(.66,.04,.24,3.82,1.12,-4.68,0xdfe5e8),box(.12,.05,.17,4.37,1.125,-4.68,0xdfe5e8)];
@@ -115,7 +131,99 @@ const pcScreen=new THREE.Mesh(new THREE.PlaneGeometry(.92,.56),new THREE.MeshBas
 let pcText='';function drawPc(n){const t=n?'زبائن ينتظرون: '+n:'مرحبا';if(t===pcText)return;pcText=t;const g=pcCanvas.getContext('2d');g.fillStyle=n?'#8a5a10':'#0f4c3a';g.fillRect(0,0,256,160);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px Arial';g.fillText('DRID PC',128,58);g.font='bold 22px Arial';g.fillText(t,128,108);pcTex.needsUpdate=true}
 drawPc(0);
 box(1.25,2.5,.7,-3.8,1.25,-5.9,0x9bb9c4);box(1.1,2.25,.08,-3.8,1.3,-5.5,0x4c91a8);for(const y of [.65,1.3,1.95])box(1.05,.06,.1,-3.8,y,-5.42,0xd9edf0);
+// تحسين بصري للمتجر: سقف بإضاءة دافئة، ساعة، ثلاجة مشروبات وكونطوار كاشير
+box(13.8,.18,13.7,0,3.92,0,0x4a4540);
+for(const x of [-4.7,-1.6,1.6,4.7])for(const z of [-4.5,0,4.3]){
+ const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.32,.38,.09,24),new THREE.MeshStandardMaterial({color:0xe8e3d3,emissive:0xffd58a,emissiveIntensity:.55,roughness:.35}));lamp.position.set(x,3.79,z);scene.add(lamp);
+ const glow=new THREE.PointLight(0xffd9a0,.32,5);glow.position.set(x,3.55,z);scene.add(glow);
+}
+// ساعة حائط واضحة
+const clockFace=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.08,32),mat(0xf3ead5));clockFace.rotation.x=Math.PI/2;clockFace.position.set(0,2.75,-6.78);scene.add(clockFace);
+const clockRim=new THREE.Mesh(new THREE.TorusGeometry(.44,.045,8,32),mat(0x574a3d));clockRim.position.set(0,2.75,-6.72);scene.add(clockRim);
+for(let a=0;a<12;a++){const tick=box(.035,.07,.025,Math.sin(a*Math.PI/6)*.33,2.75+Math.cos(a*Math.PI/6)*.33,-6.69,0x514638);}
+// ثلاجة مشروبات خلفية بباب زجاجي ورفوف مضاءة
+box(2.15,2.65,.55,2.05,1.34,-6.12,0x263943);box(1.92,2.38,.08,2.05,1.37,-5.81,0x80b7c5);
+for(const y of [.55,1.12,1.69,2.25]){box(1.86,.045,.42,2.05,y,-5.72,0xd8e1e2);for(let j=0;j<8;j++){const colors=[0xd84b45,0x3c9cce,0x59a75b,0xe5b744,0xe9e4d7];const can=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.22,14),mat(colors[(j+Math.floor(y*3))%colors.length]));can.position.set(1.25+j*.23,y+.13,-5.76);scene.add(can)}}
+// كونطوار الدفع مع سير ناقل وماسح ضوئي وجهاز بطاقة
+box(2.9,.95,.9,3.65,.48,-3.55,0x65452f);box(2.85,.12,.92,3.65,1.02,-3.55,0x222a30);box(.38,.12,.42,2.55,1.14,-3.55,0x343d44);
+box(.24,.32,.16,2.55,1.32,-3.55,0x1d242a);box(.18,.02,.02,2.55,1.34,-3.46,0x5be18b);
+box(.32,.12,.22,4.75,1.1,-3.58,0x25323b);box(.22,.04,.13,4.75,1.18,-3.58,0x72c9df);
+// علب ومشتريات على سير الكاشير
+for(let i=0;i<4;i++){const c=[0xd74a3f,0x4c9d65,0xe7b63d,0x4c83b8][i];box(.28,.32,.28,3.05+i*.38,1.22,-3.55,c);box(.22,.035,.29,3.05+i*.38,1.4,-3.55,0xf4e6c6)}
+
+
+// تفاصيل إضافية عالية الوضوح: بلاط الأرضية، ملصقات المنتجات، أسعار الرفوف ولافتات المتجر.
+const tileMat1=mat(0xd9c9a8),tileMat2=mat(0xe4d7bd);
+for(let ix=-6;ix<=6;ix++)for(let iz=-6;iz<=6;iz++){
+ const tile=new THREE.Mesh(new THREE.BoxGeometry(.98,.012,.98),((ix+iz)&1)?tileMat1:tileMat2);
+ tile.position.set(ix*1.02,-.006,iz*1.02);tile.receiveShadow=true;scene.add(tile);
+}
+// واجهات المنتجات الملونة بعلامات تجارية خيالية قابلة للقراءة داخل اللعبة.
+function packLabel(title,color,sub){
+ const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');
+ const grad=g.createLinearGradient(0,0,256,256);grad.addColorStop(0,color);grad.addColorStop(1,'#f5e7bd');g.fillStyle=grad;g.fillRect(0,0,256,256);
+ g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(18,22,220,75,16);g.fill();
+ g.fillStyle='#193b39';g.font='bold 30px Arial';g.textAlign='center';g.fillText(title,128,68);
+ g.fillStyle='#fff';g.font='bold 20px Arial';g.fillText(sub,128,151);
+ g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(128,205,30,0,Math.PI*2);g.fill();
+ g.fillStyle=color;g.font='bold 18px Arial';g.fillText('DRID',128,212);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const productTypes=[['JUICE','#d94136','FRESH'],['MILK','#e8e4d7','DAILY'],['RICE','#e5b63d','1 KG'],['PASTA','#df8c36','500 G'],['SODA','#2786c5','COOL'],['COFFEE','#67402b','AROMA'],['SOAP','#55a8a0','CLEAN'],['BISCUIT','#bb7a37','SWEET']];
+const productTextures=productTypes.map(p=>packLabel(...p));
+for(const x of [-5.9,5.9])for(const z of [-4.8,-2.1,.6,3.3]){
+ for(let row=0;row<3;row++)for(let j=0;j<5;j++){
+  const xx=x-.49+j*.245, yy=.42+row*.7;
+  const idx=(j+row*3+Math.round((z+5)*2))%productTextures.length;
+  const front=new THREE.Mesh(new THREE.PlaneGeometry(.145,.16),new THREE.MeshBasicMaterial({map:productTextures[idx],transparent:false}));
+  front.position.set(xx,yy+.19,z+.224);scene.add(front);
+ }
+ // شريط سعر أمام كل طبقة رف
+ for(let row=0;row<3;row++){
+  const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.fillStyle='#f7f1d8';g.fillRect(0,0,128,48);g.fillStyle='#1d292d';g.font='bold 22px Arial';g.textAlign='center';g.fillText((25+row*15)+' DA',64,32);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+  const tag=new THREE.Mesh(new THREE.PlaneGeometry(.55,.18),new THREE.MeshBasicMaterial({map:tx}));tag.position.set(x, .42+row*.7, z+.445);scene.add(tag);
+ }
+}
+// لوحات أقسام المتجر فوق الرفوف
+function wallSign(text,x,z,color){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle=color;g.fillRect(0,0,512,128);g.strokeStyle='#f5e7c2';g.lineWidth=8;g.strokeRect(5,5,502,118);g.fillStyle='white';g.textAlign='center';g.font='bold 54px Arial';g.fillText(text,256,82);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(2.3,.58),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,3.05,z);scene.add(m)}
+wallSign('DRINKS & JUICE',-5.9,-6.82,'#176c91');wallSign('GROCERY',5.9,-6.82,'#a64b36');
+// شاشة كاشير كبيرة تعرض فاتورة تجريبية
+const checkoutCanvas=document.createElement('canvas');checkoutCanvas.width=512;checkoutCanvas.height=320;const cg=checkoutCanvas.getContext('2d');
+cg.fillStyle='#092c4b';cg.fillRect(0,0,512,320);cg.fillStyle='#d9f1ff';cg.font='bold 32px Arial';cg.fillText('CASH PAYMENT',28,48);cg.font='24px Arial';cg.fillText('Received:      50.00 DA',28,112);cg.fillText('Total:          23.00 DA',28,164);cg.fillStyle='#ffe45c';cg.font='bold 34px Arial';cg.fillText('CHANGE: 27.00 DA',28,238);cg.fillStyle='#68e0a2';cg.font='20px Arial';cg.fillText('THANK YOU • DRID HANOUT',28,290);
+const checkoutTex=new THREE.CanvasTexture(checkoutCanvas);checkoutTex.colorSpace=THREE.SRGBColorSpace;
+const checkoutDisplay=new THREE.Mesh(new THREE.PlaneGeometry(1.45,.9),new THREE.MeshBasicMaterial({map:checkoutTex}));checkoutDisplay.position.set(3.65,1.82,-3.08);checkoutDisplay.rotation.y=-.18;scene.add(checkoutDisplay);
+// تفاصيل الكاشير: درج النقود ولوحة مفاتيح وجهاز دفع
+box(.72,.13,.5,4.2,.98,-3.35,0x333b43);for(let k=0;k<12;k++)box(.11,.025,.1,3.9+(k%4)*.16,1.06,-3.52+Math.floor(k/4)*.13,0xcbd3d6);
+box(.42,.12,.32,4.72,.99,-3.32,0x17242b);box(.36,.035,.25,4.72,1.07,-3.32,0x315e72);
+
 box(2.6,.05,1.2,0,.02,6.1,0x397c65);
+
+// FINAL VISUAL PASS: مخزن وخضار وسلال تسوق وتفاصيل مدخل المتجر.
+// صناديق كرتونية متراكبة قرب المخزن مع أشرطة لاصقة وملصقات شحن.
+function carton(x,y,z,w=.72,h=.52,d=.58,rot=0){
+ const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(0xb98750));body.castShadow=true;body.receiveShadow=true;g.add(body);
+ const tape=new THREE.Mesh(new THREE.BoxGeometry(w*.16,h+.012,d+.014),mat(0xe7d6a7));g.add(tape);
+ const label=document.createElement('canvas');label.width=256;label.height=128;const c=label.getContext('2d');c.fillStyle='#f3e8ce';c.fillRect(0,0,256,128);c.fillStyle='#4a3828';c.font='bold 30px Arial';c.textAlign='center';c.fillText('DRID STOCK',128,48);c.font='22px Arial';c.fillText('FRAGILE • FOOD',128,88);
+ const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;const face=new THREE.Mesh(new THREE.PlaneGeometry(w*.65,h*.45),new THREE.MeshBasicMaterial({map:tex}));face.position.set(0,0,d/2+.008);g.add(face);g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);return g;
+}
+carton(-2.35,.28,-5.25,.82,.55,.62,-.12);carton(-1.62,.28,-5.18,.76,.55,.6,.08);carton(-2.02,.83,-5.2,.78,.55,.6,.03);
+// صناديق خضر وفواكه بجانب الممر، بألوان وأشكال متنوعة.
+function produceCrate(x,z,color,fruit){
+ box(1.05,.34,.72,x,.2,z,0x805638);for(let k=0;k<5;k++)box(.035,.38,.75,x-.49+k*.245,.22,z,0xb98a58);
+ for(let i=0;i<9;i++){const xx=x-.36+(i%3)*.36,zz=z-.22+Math.floor(i/3)*.22;const f=new THREE.Mesh(new THREE.SphereGeometry(.115,12,10),mat(color));f.position.set(xx,.48,zz);f.castShadow=true;scene.add(f);if(fruit==='apple'){const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.07,6),mat(0x42602e));stem.position.set(xx,.59,zz);scene.add(stem)}}
+ const tag=box(.48,.16,.025,x,.42,z+.38,0xe9dfc6);tag.position.y=.43;
+}
+produceCrate(-2.55,2.0,0xd94a37,'apple');produceCrate(-1.25,2.0,0xe8b83c,'');produceCrate(-2.55,3.05,0x5b9b45,'');
+// سلال تسوق قرب المدخل ومقبض واضح.
+function basket(x,z){const b=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(.62,.34,.48),new THREE.MeshStandardMaterial({color:0x287b9a,roughness:.55,metalness:.12,wireframe:false}));shell.position.y=.32;b.add(shell);for(let i=0;i<6;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(.025,.3,.5),mat(0x9dd1d9));sl.position.set(-.27+i*.108,.32,0);b.add(sl)}const handle=new THREE.Mesh(new THREE.TorusGeometry(.23,.025,6,20,Math.PI),mat(0xd8e3e5));handle.rotation.z=Math.PI;handle.position.y=.56;b.add(handle);b.position.set(x,0,z);scene.add(b)}
+basket(-5.55,5.5);basket(-4.72,5.5);basket(5.55,5.5);
+// إطار المدخل ولوحة ساعات العمل.
+box(3.1,2.9,.18,0,1.42,6.88,0x5b4633);box(2.72,2.62,.08,0,1.4,6.77,0x78a8b1);box(2.72,.12,.1,0,2.78,6.68,0x23654e);
+const doorCanvas=document.createElement('canvas');doorCanvas.width=512;doorCanvas.height=128;const dc=doorCanvas.getContext('2d');dc.fillStyle='#174d3c';dc.fillRect(0,0,512,128);dc.fillStyle='#fff2c8';dc.font='bold 54px Arial';dc.textAlign='center';dc.fillText('WELCOME • DRID HANOUT',256,82);const doorTex=new THREE.CanvasTexture(doorCanvas);doorTex.colorSpace=THREE.SRGBColorSpace;const doorSign=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.65),new THREE.MeshBasicMaterial({map:doorTex}));doorSign.position.set(0,3.12,6.72);scene.add(doorSign);
+// أعمدة رفوف معدنية وحمايات زوايا للممرات.
+for(const x of [-6.55,6.55])for(const z of [-5.5,-2.8,0,2.8]){const guard=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.42,10),mat(0xe3b64e));guard.position.set(x,.22,z);guard.castShadow=true;scene.add(guard)}
+
 const player=new THREE.Group();scene.add(player);
 // بائع الحانوت: قميص فاتح، مئزر أخضر، طاقية وشارب
 const shirt=new THREE.Mesh(new THREE.CylinderGeometry(.34,.39,.9,16),mat(0xf0eee4));shirt.position.y=.88;shirt.castShadow=true;player.add(shirt);
@@ -334,7 +442,7 @@ if(canWalk(nx,player.position.z))player.position.x=nx;if(canWalk(player.position
 if(l>.08&&!sitting)player.rotation.y=Math.atan2(ix,iz);
 moneyEl.textContent=money;stockEl.textContent=inventory.reduce((a,p)=>a+p.qty,0);stock=inventory.reduce((a,p)=>a+p.qty,0);updateCustomers(dt);updateCity(dt);animatePeople(dt);for(const i in shown)shown[i].visible=inventory[i].onShelf&&inventory[i].qty>0;
 if(deliveryAt){const left=Math.max(0,Math.ceil((deliveryAt-now)/1000));delivery.textContent='🚚 التوصيل يصل بعد '+left+' ثانية';delivery.style.display='block';if(left===0){deliveryAt=0;delivery.style.display='none';spawnDelivery();say('وصلت البضاعة! الصندوق راه في الشارع قدام الحانوت')}}
-const desired=new THREE.Vector3(player.position.x,4.3,player.position.z+5.8);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(player.position.x,1,player.position.z-1);
+const desired=new THREE.Vector3(player.position.x,3.7,player.position.z+5.0);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(player.position.x,1,player.position.z-1);
 }renderer.render(scene,camera)}
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
