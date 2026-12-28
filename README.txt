@@ -1,17 +1,14 @@
-DRID HANOUT 3D - FINAL VISUAL BUILD
+DRID GAMES - منصة ألعاب ويب
+
+الموقع المنشور: https://saddrid183-hue.github.io/sad/
+لعبة الحانوت: https://saddrid183-hue.github.io/sad/games/drid-hanout/
 
 المسار: games/drid-hanout/index.html
-التشغيل: ارفع مجلد games إلى مستودع GitHub Pages أو افتح الصفحة عبر خادم ويب.
+التشغيل: افتح اللعبة عبر خادم ويب أو GitHub Pages؛ يتطلب اتصالاً بالإنترنت لتحميل Three.js ومحمّل GLB من CDN.
 
-تتضمن هذه النسخة مشهد متجر 3D مولداً برمجياً، رفوفاً ومنتجات وملصقات أسعار وثلاجة وكاشيراً وشاشة دفع، وشخصيات زبائن، وصناديق مخزن وسلال تسوق ومدخل المتجر.
+تتضمن اللعبة مشهداً ثلاثي الأبعاد للحانوت، رفوفاً ومنتجات ونظام مخزون وأسعار وتسوق ودفع، وشخصيات زبائن. توجد نماذج الشخصيات في games/drid-hanout/models/.
 
 ملاحظات مهمة:
-- محرك Three.js يتم تحميله من CDN؛ يلزم اتصال إنترنت.
+- محرك Three.js ومحمّل GLTFLoader يتم تحميلهما من CDN؛ يلزم اتصال إنترنت.
 - هذه نسخة ويب وليست لعبة AAA مطابقة تماماً للصور الأصلية.
-- الحجم ليس 101 MB؛ لم تتم إضافة ملفات حشو. للوصول إلى ذلك الحجم بجودة حقيقية يلزم إدراج نماذج بشرية ومنتجات ومواد صوتية مرخصة وعالية الجودة.
-
-
-UPDATE: DRID HANOUT 3D FOOD PRODUCTS
-- Expanded grocery catalogue to 24 food and household grocery items.
-- Added distinct 3D shelf models for cans, bottles, cartons, bags, bread, fruit, eggs, yogurt cups, cheese/butter blocks and packaged goods.
-- Existing delivery, carrying crates, shelf placement, pricing and checkout systems are retained.
+- تعتمد الشخصيات التي لا يتوفر لها نموذج GLB على النماذج المولدة داخل اللعبة.

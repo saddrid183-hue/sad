@@ -298,12 +298,43 @@ function makeCustomer(){
  const handle=add(new THREE.TorusGeometry(.075,.012,6,16,Math.PI),0xbababa,0,.19,0,bag);handle.rotation.z=Math.PI;
  g.scale.setScalar(p.s||1);g.position.set((Math.random()-.5)*.6,0,9);scene.add(g);
  g.userData={p,limbs,phase:-1,walk:0,x:0,z:9,bag};
+ attachModel(g,p);
  customers.push({g,phase:0,t:0,product:Math.floor(Math.random()*catalogue.length)});
  document.getElementById('customerCount').textContent=customers.length;
  say('🚶 '+p.n+' دخل للحانوت');
 }
+// بعض الشخصيات لها نماذج GLB؛ تبقى خالتي زهرة على الشكل المولّد داخل اللعبة.
+function attachModel(g,p){
+ const file=['elder',null,'samir','rabah','child'][people.indexOf(p)];
+ if(!file||!window.DridGLTFPromise)return;
+ window.DridGLTFPromise.then(GLTFLoader=>{
+  if(!GLTFLoader)return null;
+  return new Promise((resolve,reject)=>{
+   new GLTFLoader().load('models/'+file+'.glb',resolve,undefined,reject);
+  });
+ }).then(gltf=>{
+  if(!gltf)return;
+  const m=gltf.scene;m.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(m),h=bb.max.y-bb.min.y;
+  if(!h){console.warn('Customer model has no measurable height:',file);return}
+  const k=1.95/h;m.scale.multiplyScalar(k);m.position.y=-bb.min.y*k;
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}});
+  const u=g.userData;g.children.forEach(ch=>{if(ch!==u.b&&!ch.isSprite)ch.visible=false});g.add(m);
+  if(gltf.animations.length){
+   u.mixer=new THREE.AnimationMixer(m);
+   const find=r=>gltf.animations.find(a=>r.test(a.name));
+   u.walkAct=u.mixer.clipAction(find(/walk/i)||gltf.animations[0]);
+   const idle=find(/idle/i);u.idleAct=idle?u.mixer.clipAction(idle):null;
+  }
+ }).catch(error=>console.warn('Unable to load customer model:',file,error));
+}
 function animatePeople(dt){
  for(const c of customers){const g=c.g,u=g.userData,moving=Math.hypot(g.position.x-u.x,g.position.z-u.z)>.003;u.x=g.position.x;u.z=g.position.z;
+  if(u.mixer){
+   const act=moving?u.walkAct:u.idleAct;
+   if(act!==u.cur){if(u.cur)u.cur.stop();if(act)act.play();u.cur=act}
+   u.mixer.update(dt);
+  }
   u.walk=moving?u.walk+dt*9:0;const a=Math.sin(u.walk)*.55;u.limbs.forEach((l,i)=>l.rotation.x=(i===0||i===3)?a:-a);
   if(u.phase!==c.phase){u.phase=c.phase;bubble(g,u.p.say[c.phase])}
   if(u.b){u.bt-=dt;u.b.visible=u.bt>0}
@@ -574,5 +605,11 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 }
 load(0);
 })();
+</script>
+<script type="module">
+// محمّل موديلات GLB
+window.DridGLTFPromise=import('https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/loaders/GLTFLoader.js/+esm')
+ .then(m=>m.GLTFLoader)
+ .catch(e=>{console.warn('Unable to load GLTFLoader:',e);return null});
 </script>
 </body></html>
