@@ -6,7 +6,12 @@
 <div id="hud"><div id="msg">اهرب من الحراس وابحث عن مكان للاختباء</div><div id="help">WASD أو الأسهم للحركة — E للاختباء — اسحب يمين الشاشة للنظر</div></div>
 <div id="pad"><span></span><button data-k="w">▲</button><span></span><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
 <button id="hide">اختباء E</button><div id="look"></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 <script type="module">
+window.addEventListener('error',e=>{const m=document.querySelector('#msg');if(m)m.textContent='خطأ في تشغيل اللعبة: '+(e.message||'تحقق من الإنترنت وملفات الموقع');});
+window.addEventListener('unhandledrejection',e=>{const m=document.querySelector('#msg');if(m)m.textContent='تعذر تحميل مكتبة أو نموذج اللعبة. تحقق من الإنترنت.';});
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x89919a);scene.fog=new THREE.Fog(0x89919a,22,65);
