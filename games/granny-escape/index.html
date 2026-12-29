@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Granny Escape Web</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Granny Escape Web</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111;color:white;font-family:Arial;overflow:hidden}#hud{position:fixed;z-index:5;top:10px;left:10px;right:10px;text-align:center;pointer-events:none;text-shadow:0 2px 4px #000}#msg{display:inline-block;background:#0009;padding:9px 15px;border-radius:12px}#help{font-size:12px;opacity:.85;margin-top:6px}#pad{position:fixed;z-index:6;bottom:18px;left:18px;display:grid;grid-template-columns:repeat(3,54px);gap:5px;direction:ltr}button{border:1px solid #ffffff66;background:#111b;color:white;border-radius:12px;font-size:20px;width:54px;height:48px;touch-action:none}#hide{position:fixed;z-index:6;bottom:26px;right:22px;width:82px;height:60px;font-size:16px;background:#6b381d}#look{position:fixed;z-index:4;inset:90px 0 100px 38%;touch-action:none}canvas{display:block}
-</style></head><body>
-<div id="hud"><div id="msg">اهرب من الحراس وابحث عن مكان للاختباء</div><div id="help">WASD أو الأسهم للحركة — E للاختباء — اسحب يمين الشاشة للنظر</div></div>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:white;font-family:Arial;overflow:hidden}
+#hud{position:fixed;z-index:5;top:10px;left:10px;right:10px;text-align:center;pointer-events:none;text-shadow:0 2px 4px #000}
+#msg{display:inline-block;background:#000b;padding:9px 15px;border-radius:12px}
+#help{font-size:12px;opacity:.9;margin-top:6px}
+#pad{position:fixed;z-index:6;bottom:18px;left:18px;display:grid;grid-template-columns:repeat(3,54px);gap:5px;direction:ltr}
+button{border:1px solid #ffffff66;background:#111b;color:white;border-radius:12px;font-size:20px;width:54px;height:48px;touch-action:none}
+#hide{position:fixed;z-index:6;bottom:26px;right:22px;width:82px;height:60px;font-size:16px;background:#6b381d}
+#look{position:fixed;z-index:4;inset:90px 0 100px 38%;touch-action:none}
+canvas{display:block}
+</style>
+</head>
+<body>
+<div id="hud"><div id="msg">جاري تحميل البيت والحراس...</div><div id="help">WASD أو الأسهم للحركة — E للاختباء — اسحب يمين الشاشة للنظر</div></div>
 <div id="pad"><span></span><button data-k="w">▲</button><span></span><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
 <button id="hide">اختباء E</button><div id="look"></div>
 <script type="importmap">
@@ -12,25 +27,178 @@
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x89919a);scene.fog=new THREE.Fog(0x89919a,22,65);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,150);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x443322,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(8,16,5);scene.add(sun);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x55534c}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;scene.add(floor);
-const grid=new THREE.GridHelper(70,35,0x555555,0x444444);grid.position.y=.01;scene.add(grid);
-const loader=new GLTFLoader();let house=null;loader.load('./assets/granny_house.glb',g=>{house=g.scene;house.scale.setScalar(.25);house.position.set(0,0,0);scene.add(house);},undefined,e=>console.warn(e));
-let guards=[];function addGuard(file,pos,scale){loader.load(file,g=>{let m=g.scene;m.position.set(...pos);m.scale.setScalar(scale);scene.add(m);guards.push({mesh:m,origin:new THREE.Vector3(...pos),phase:Math.random()*6});});}
-addGuard('./assets/grandpa_character.glb',[0,0,-5],.85);addGuard('./assets/granny_animated.glb',[4,0,-3],.85);
-const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.8,4,8),new THREE.MeshStandardMaterial({color:0x315c91}));body.position.y=.85;player.add(body);scene.add(player);player.position.set(0,0,5);
-let yaw=0,pitch=0,hidden=false,near=false,dead=false;const keys={};const spots=[new THREE.Vector3(2,0,2),new THREE.Vector3(-2,0,1)];
-function msg(t){document.querySelector('#msg').textContent=t}
-function toggle(){if(hidden){hidden=false;player.visible=true;msg('خرجت من المخبأ — واصل الهروب');return;}let s=spots.find(p=>p.distanceTo(player.position)<2.2);if(s){hidden=true;player.visible=false;player.position.copy(s);msg('أنت مختبئ — اضغط E للخروج');}else msg('اقترب من الخزانة أو السرير للاختباء');}
-document.querySelector('#hide').onclick=toggle;addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')toggle()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=true};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-let lastX=null,lastY=null,look=document.querySelector('#look');look.addEventListener('pointerdown',e=>{lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(e.pointerId)});look.addEventListener('pointermove',e=>{if(lastX!==null){yaw-=(e.clientX-lastX)*.006;pitch=Math.max(-.8,Math.min(.8,pitch-(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY}});look.addEventListener('pointerup',()=>lastX=null);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(!hidden&&!dead){let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),r=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);let v=new THREE.Vector3(r,0,-f);if(v.lengthSq()){v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);player.position.addScaledVector(v,4*dt)}}
-player.position.x=THREE.MathUtils.clamp(player.position.x,-18,18);player.position.z=THREE.MathUtils.clamp(player.position.z,-18,18);
-for(let g of guards){if(!hidden&&!dead){let d=player.position.clone().sub(g.mesh.position);d.y=0;if(d.length()>1.1){d.normalize();g.mesh.position.addScaledVector(d,1.15*dt);g.mesh.rotation.y=Math.atan2(d.x,d.z)}if(g.mesh.position.distanceTo(player.position)<1.15){dead=true;msg('أمسك بك الحارس! حدّث الصفحة للمحاولة من جديد');}}}
-let eye=player.position.clone().add(new THREE.Vector3(0,1.55,0));camera.position.copy(eye);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;renderer.render(scene,camera)}
-animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x89919a);
+scene.fog=new THREE.Fog(0x89919a,35,100);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,180);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x554433,2.2));
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(8,16,5);
+scene.add(sun);
+
+const floor=new THREE.Mesh(
+  new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({color:0x77736a,roughness:1})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.04;
+scene.add(floor);
+
+const loader=new GLTFLoader();
+let loaded=0, failed=0, house=null, guards=[];
+function updateLoadMessage(){
+  if(loaded+failed===3){
+    msg(failed ? `تم تحميل ${loaded} من 3 مجسمات — تحقق من ملفات assets` : 'اهرب من الحراس وابحث عن مكان للاختباء');
+  }
+}
+function msg(t){document.querySelector('#msg').textContent=t;}
+
+// تكبير المجسمات بحسب أبعادها الفعلية، ثم وضعها فوق الأرض وفي مركز موقعها.
+function fitModel(root,targetHeight,x,z){
+  root.updateMatrixWorld(true);
+  let box=new THREE.Box3().setFromObject(root);
+  const size=box.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.y)||size.y<0.00001) throw new Error('Model has invalid dimensions');
+  root.scale.multiplyScalar(targetHeight/size.y);
+  root.updateMatrixWorld(true);
+  box=new THREE.Box3().setFromObject(root);
+  const center=box.getCenter(new THREE.Vector3());
+  root.position.x += x-center.x;
+  root.position.z += z-center.z;
+  root.position.y += -box.min.y;
+  root.updateMatrixWorld(true);
+}
+
+loader.load('./assets/granny_house.glb',g=>{
+  house=g.scene;
+  fitModel(house,6.5,0,-2);
+  scene.add(house);
+  loaded++;updateLoadMessage();
+},undefined,e=>{
+  console.error('House model failed to load:',e);
+  failed++;updateLoadMessage();
+});
+
+function addGuard(file,x,z,height){
+  loader.load(file,g=>{
+    const m=g.scene;
+    fitModel(m,height,x,z);
+    scene.add(m);
+    guards.push({mesh:m,origin:new THREE.Vector3(x,0,z)});
+    loaded++;updateLoadMessage();
+  },undefined,e=>{
+    console.error('Character model failed to load:',file,e);
+    failed++;updateLoadMessage();
+  });
+}
+addGuard('./assets/grandpa_character.glb',-1,-3,1.75);
+addGuard('./assets/granny_animated.glb',4,-2,1.75);
+
+const player=new THREE.Group();
+const body=new THREE.Mesh(
+  new THREE.CapsuleGeometry(.32,.8,4,8),
+  new THREE.MeshStandardMaterial({color:0x315c91})
+);
+body.position.y=.85;
+player.add(body);
+scene.add(player);
+player.position.set(0,0,8);
+
+let yaw=0,pitch=0,hidden=false,dead=false;
+const keys={};
+const spots=[new THREE.Vector3(2,0,2),new THREE.Vector3(-2,0,1)];
+function toggle(){
+  if(hidden){
+    hidden=false;player.visible=true;
+    msg('خرجت من المخبأ — واصل الهروب');
+    return;
+  }
+  const s=spots.find(p=>p.distanceTo(player.position)<2.2);
+  if(s){
+    hidden=true;player.visible=false;player.position.copy(s);
+    msg('أنت مختبئ — اضغط E للخروج');
+  }else msg('اقترب من مكان الاختباء ثم اضغط E');
+}
+document.querySelector('#hide').onclick=toggle;
+addEventListener('keydown',e=>{
+  keys[e.key.toLowerCase()]=true;
+  if(e.key.toLowerCase()==='e')toggle();
+});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-k]').forEach(b=>{
+  const k=b.dataset.k;
+  b.onpointerdown=e=>{e.preventDefault();keys[k]=true};
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>
+    b.addEventListener(ev,()=>keys[k]=false)
+  );
+});
+
+let lastX=null,lastY=null;
+const look=document.querySelector('#look');
+look.addEventListener('pointerdown',e=>{
+  lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(e.pointerId);
+});
+look.addEventListener('pointermove',e=>{
+  if(lastX!==null){
+    yaw-=(e.clientX-lastX)*.006;
+    pitch=Math.max(-.8,Math.min(.8,pitch-(e.clientY-lastY)*.004));
+    lastX=e.clientX;lastY=e.clientY;
+  }
+});
+look.addEventListener('pointerup',()=>{lastX=null;lastY=null});
+look.addEventListener('pointercancel',()=>{lastX=null;lastY=null});
+
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.04);
+  if(!hidden&&!dead){
+    const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);
+    const r=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+    const v=new THREE.Vector3(r,0,-f);
+    if(v.lengthSq()){
+      v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+      player.position.addScaledVector(v,4*dt);
+    }
+  }
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-18,18);
+  player.position.z=THREE.MathUtils.clamp(player.position.z,-18,18);
+
+  for(const g of guards){
+    if(!hidden&&!dead){
+      const d=player.position.clone().sub(g.mesh.position);
+      d.y=0;
+      if(d.length()>1.1){
+        d.normalize();
+        g.mesh.position.addScaledVector(d,1.15*dt);
+        g.mesh.rotation.y=Math.atan2(d.x,d.z);
+      }
+      if(g.mesh.position.distanceTo(player.position)<1.15){
+        dead=true;msg('أمسك بك الحارس! حدّث الصفحة للمحاولة من جديد');
+      }
+    }
+  }
+  const eye=player.position.clone().add(new THREE.Vector3(0,1.55,0));
+  camera.position.copy(eye);
+  camera.rotation.order='YXZ';
+  camera.rotation.y=yaw;
+  camera.rotation.x=pitch;
+  renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
