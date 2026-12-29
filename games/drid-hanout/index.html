@@ -131,7 +131,7 @@ const clockRim=new THREE.Mesh(new THREE.TorusGeometry(.44,.045,8,32),mat(0x574a3
 for(let a=0;a<12;a++){const tick=box(.035,.07,.025,Math.sin(a*Math.PI/6)*.33,2.75+Math.cos(a*Math.PI/6)*.33,-6.69,0x514638);}
 // ثلاجة مشروبات خلفية بباب زجاجي ورفوف مضاءة
 box(2.15,2.65,.55,2.05,1.34,-6.12,0x263943);box(1.92,2.38,.08,2.05,1.37,-5.81,0x80b7c5);
-for(const y of [.55,1.12,1.69,2.25]){box(1.86,.045,.42,2.05,y,-5.72,0xd8e1e2);for(let j=0;j<8;j++){const colors=[0xd84b45,0x3c9cce,0x59a75b,0xe5b744,0xe9e4d7];const can=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.22,14),mat(colors[(j+Math.floor(y*3))%colors.length]));can.position.set(1.25+j*.23,y+.13,-5.76);scene.add(can)}}
+for(const y of [.55,1.12,1.69,2.25]){box(1.86,.045,.42,2.05,y,-5.72,0xd8e1e2)}
 // كونطوار الدفع مع سير ناقل وماسح ضوئي وجهاز بطاقة
 box(2.9,.95,.9,3.65,.48,-3.55,0x65452f);box(2.85,.12,.92,3.65,1.02,-3.55,0x222a30);box(.38,.12,.42,2.55,1.14,-3.55,0x343d44);
 box(.24,.32,.16,2.55,1.32,-3.55,0x1d242a);box(.18,.02,.02,2.55,1.34,-3.46,0x5be18b);
@@ -723,8 +723,9 @@ function building(x,z,w,h,c,face){cube(w,h,5,x,h/2-.3,z,c);for(let y=1.6;y<h-.8;
 const tones=[0xe3c9a0,0xd98f6c,0xbfd1c4,0xe9e2d0,0xc7b2d6,0xf0cf72];
 for(let i=0;i<9;i++){const x=-32+i*8;building(x,26,6.5,5+(i*3)%5,tones[i%6],-1);building(x,-13,6.5,6+(i*5)%6,tones[(i+2)%6],1);if(Math.abs(x)>10){building(x,3,6.5,4+(i*2)%4,tones[(i+4)%6],1)}}
 for(let x=-28;x<=28;x+=7){if(Math.abs(x)<3)continue;cube(.22,1.4,.22,x,.5,21,0x6b4a2b);cube(1.2,1.2,1.2,x,1.75,21,0x3f8a4a);cube(.1,3,.1,x+3,1.4,13.6,0x30363c);cube(.45,.18,.45,x+3,2.95,13.6,0xffe9a0)}
-function car(x,z,c,v){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);cube(2,.5,1.1,0,.4,0,c,g);cube(1.1,.45,1,-.1,.85,0,0x9fc4d6,g);for(const a of [-.65,.65])for(const b of [-.55,.55])cube(.4,.4,.18,a,.18,b,0x151515,g);g.userData.v=v;return g}
-const cars=[car(-20,15.6,0xc0392b,5),car(8,18.4,0x2471a3,-4),car(24,15.6,0xf1c40f,3.5),car(-12,12,0xecf0f1,0)];
+function car(x,z,type,v){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);g.userData.v=v;g.userData.type=type;return g} // الموديلات من models/cars.glb
+// 9 سيارات: كل خط بنفس السرعة باش ما يدخلوش فبعضاهم، و3 واقفين
+const cars=[car(-24,15.6,'sedan',5),car(0,15.6,'hatchback',5),car(24,15.6,'sport',5),car(-12,18.4,'minivan',-4),car(12,18.4,'pickup',-4),car(36,18.4,'coupe',-4),car(-12,12,'wagon',0),car(12,12,'compact',0),car(-24,12,'offroad',0)];
 // السقف والواجهة والباب
 const fade=[],see=c=>{const m=mat(c);m.transparent=true;fade.push(m);return m};
 function part(w,h,d,x,y,z,m){const b=new THREE.Mesh(unit,m);b.scale.set(w,h,d);b.position.set(x,y,z);scene.add(b);return b}
@@ -756,6 +757,40 @@ function loadShelves(){
   gltf.scene.traverse(o=>{if(o.isMesh){o.material.metalness=Math.min(o.material.metalness,.25);o.castShadow=true;o.receiveShadow=true}});
   for(const [x,z] of shelfSpots){const m=gltf.scene.clone();m.position.set(x,0,z+.04);m.scale.set(1.15,1.15,1.4);scene.add(m)}
  },undefined,e=>{shelvesAsked=false;console.warn('shelf',e)});
+}
+let carAsked=false;
+function loadCars(){
+ if(carAsked||!window.DridGLTF)return;carAsked=true;
+ new window.DridGLTF().load('models/cars.glb',gltf=>{
+  gltf.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+   if(/glass/i.test(o.material.name+o.name)){o.material.transparent=true;o.material.opacity=.28;o.material.depthWrite=false;o.castShadow=false}}});
+  for(const c of cars){
+   const t=c.userData.type,m=gltf.scene.getObjectByName('car_'+t).clone(),turn=new THREE.Group();m.position.set(0,0,0);turn.add(m);
+   // المقدمة تاع كل موديل باش تمشي للقدام
+   turn.rotation.y=['offroad','pickup','sport','wagon'].includes(t)?Math.PI/2:-Math.PI/2;turn.scale.setScalar(.95);c.add(turn);
+   if(c.userData.v)seatPeople(c);
+  }
+ },undefined,e=>{carAsked=false;console.warn('car',e)});
+}
+// السائقين: نفس شخصيات الزبائن بحركة الجلوس. [الملف، موضع لقدام، اليمين/اليسار]
+const seats3d={sedan:[1.34,[['samir',.1,-.4],['elder',.1,.4]]],hatchback:[1.35,[['rabah',.15,-.38]]],sport:[1.04,[['samir',-.05,-.36]]],
+ minivan:[1.76,[['elder',.85,-.42],['rabah',.85,.42]]],pickup:[1.7,[['rabah',.45,-.45]]],coupe:[1.28,[['elder',0,-.4]]]};
+const driverCut=new Map();
+function seatPeople(car){
+ const [height,list]=seats3d[car.userData.type]||[0,[]],H=height*.95;
+ for(const [file,x,z] of list)new window.DridGLTF().load('models/'+file+'.glb',gltf=>{
+  const m=gltf.scene,holder=new THREE.Group(),clip=gltf.animations.find(a=>/sitting/i.test(a.name));
+  if(clip){const mixer=new THREE.AnimationMixer(m),a=mixer.clipAction(clip);a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true;a.play();mixer.update(clip.duration)}
+  m.updateMatrixWorld(true);
+  const bb=skinnedBox(m),h=bb.max.y-bb.min.y;if(!(h>0))return;
+  const k=Math.min(1.1,H-.12)/h,cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2;
+  m.position.set(m.position.x-cx,m.position.y-bb.max.y,m.position.z-cz); // الراس هو المرجع
+  holder.add(m);holder.scale.setScalar(k);holder.rotation.y=Math.PI/2;holder.position.set(x,H-.07,z);
+  // اللي تحت الشباك ما يبانش (الرجلين ما يخرجوش من تحت السيارة)
+  const level=H*.5;if(!driverCut.has(level))driverCut.set(level,new THREE.Plane(new THREE.Vector3(0,1,0),-level));
+  m.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.clippingPlanes=[driverCut.get(level)];o.castShadow=false;o.frustumCulled=false}});
+  car.add(holder);
+ },undefined,e=>console.warn('driver',file,e));
 }
 function updateGate(dt){
  loadGate();if(!gateCurtain)return;
@@ -839,7 +874,7 @@ function separate(dt){
  }}
 }
 function updateCity(dt){
- loadShelves();updateGate(dt);
+ loadShelves();loadCars();updateGate(dt);
  for(const c of cars){c.position.x+=c.userData.v*dt;if(c.position.x>36)c.position.x=-36;if(c.position.x<-36)c.position.x=36;c.rotation.y=c.userData.v<0?Math.PI:0}
  const near=[player,...customers.map(c=>c.g)].some(o=>Math.abs(o.position.x)<2.2&&Math.abs(o.position.z-7)<2);
  doors.forEach((d,i)=>{const t=(i?1:-1)*(near?1.75:.6);d.position.x+=(t-d.position.x)*Math.min(1,dt*7)});

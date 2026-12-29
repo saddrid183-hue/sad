@@ -5,3 +5,4 @@ gate.glb - rollershutter_door (Blender model supplied by the user)
 shelf.glb - steel_frame_shelves_01 (Blender model supplied by the user)
 pc.glb - Alien Computer by sirkitree (poly.pizza) - check the license on the model page
 monitor.glb - Monitor by Poly by Google (poly.pizza) - CC-BY, credit required
+cars.glb - "Generic passenger car pack" by Comrade1280 (https://sketchfab.com/comrade1280), CC-BY-4.0, credit required. https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
