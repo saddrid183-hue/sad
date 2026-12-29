@@ -27,8 +27,8 @@ button{border:0;border-radius:14px;padding:13px 16px;background:#f4b942;color:#2
 <div id="hud"><div class="pill">🏪 DRID HANOUT 3D</div><div class="pill">💰 <span id="money">500</span> دج</div><div class="pill">📦 <span id="stock">20</span></div></div>
 <div id="hint">منظور الشخص الأول: اسحب يمين الشاشة باش تدور • تجوّل وحطّ البضاعة في الرفوف</div>
 <div id="joystick"><div id="stick"></div></div>
-<button id="furnitureMode">🪑 حمل الأثاث</button><div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
-<div id="toast"></div><button id="openSign" style="position:fixed;top:152px;right:12px;z-index:5;background:#fff"></button><div id="pcScreenUI" style="display:none;position:fixed;inset:0;z-index:15;background:#061018ed;color:white;align-items:center;justify-content:center;padding:16px"><div style="width:min(360px,100%);background:#0f4c3a;border:8px solid #1d2730;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center"><h2 style="margin:0;color:#ffd36c">🖥️ كمبيوتر الحانوت</h2><button id="pcPay">💳 الحساب والدفع</button><button id="pcStock">📦 المخزن والأسعار</button><button id="pcBuy">🛒 شراء بضاعة</button><div id="pcStats" style="background:#0007;border-radius:10px;padding:10px;line-height:1.8;text-align:right"></div><button id="pcOpen">🚪 افتح / أغلق الحانوت</button><button id="pcClose" style="background:#d9e4e8">إطفاء الشاشة</button></div></div><button id="openPayment" style="position:fixed;left:172px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><b id="foodHint">المس السلعة باش تحسبها:</b><button id="priceMode" style="padding:8px 10px;background:#35566a;color:#fff">✏️ تعديل الأثمان</button></div><div id="foodGrid"></div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div id="foodCard" style="display:none;position:fixed;inset:0;z-index:25;background:#061018b0;align-items:center;justify-content:center;padding:16px;color:#fff"><div style="width:min(320px,100%);background:#182a35;border:2px solid #f4b942;border-radius:18px;padding:18px;text-align:center"><h2 id="foodName" style="margin:0 0 8px;color:#ffd36c"></h2><div id="foodPrice" style="font-size:30px;font-weight:bold"></div><div id="foodInfo" style="margin:6px 0 12px"></div><div style="display:flex;gap:8px;justify-content:center"><button id="priceDown">− 5 دج</button><button id="priceUp">+ 5 دج</button><button id="foodClose" style="background:#d9e4e8">إغلاق</button></div></div></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت. هز الصندوق وحطو في الرف.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
+<button id="furnitureMode">🪑 حمل الأثاث</button><button id="rotateFurniture" style="position:fixed;right:18px;bottom:205px;z-index:5;background:#36a6a0;color:white;display:none">↻ تدوير 90°</button><div id="actions"><button id="interact">تفاعل / جمع</button><button id="buy">شراء بضاعة</button></div>
+<div id="toast"></div><button id="openSign" style="position:fixed;top:152px;right:12px;z-index:5;background:#fff"></button><div id="pcScreenUI" style="display:none;position:fixed;inset:0;z-index:15;background:#061018ed;color:white;align-items:center;justify-content:center;padding:16px"><div style="width:min(360px,100%);background:#0f4c3a;border:8px solid #1d2730;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center"><h2 style="margin:0;color:#ffd36c">🖥️ كمبيوتر الحانوت</h2><button id="pcPay">💳 الحساب والدفع</button><button id="pcStock">📦 المخزن والأسعار</button><button id="pcBuy">🛒 شراء بضاعة</button><div id="pcStats" style="background:#0007;border-radius:10px;padding:10px;line-height:1.8;text-align:right"></div><button id="pcOpen">🚪 افتح / أغلق الحانوت</button><button id="pcClose" style="background:#d9e4e8">إطفاء الشاشة</button></div></div><button id="openPayment" style="position:fixed;left:172px;bottom:18px;z-index:6;background:#16875b;color:white">💳 شاشة الدفع</button><div id="paymentScreen"><div id="paymentPanel"><h2>🧾 صندوق الحساب والدفع</h2><div>الزبائن المنتظرون عند مكان صندوق الحساب:</div><div id="paymentQueue"></div><div id="paymentItems">ما كاين حتى زبون ينتظر الدفع.</div><div id="paymentTotal">0 دج</div><div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><b id="foodHint">المس السلعة باش تحسبها:</b><button id="priceMode" style="padding:8px 10px;background:#35566a;color:#fff">✏️ تعديل الأثمان</button></div><div id="foodGrid"></div><div id="paymentGrid"><button id="payCash">💵 دفع نقدي</button><button id="payCard">💳 دفع بالبطاقة</button></div><button id="closePayment" style="width:100%;margin-top:10px;background:#d9e4e8">إغلاق الشاشة</button></div></div><div id="crateModal" style="display:none;position:fixed;inset:0;z-index:12;background:#07131bdc;align-items:center;justify-content:center;padding:18px;color:white"><div style="width:min(340px,100%);background:#182a35;border:1px solid #ffffff55;border-radius:18px;padding:20px;text-align:center"><h2 style="color:#ffd36c;margin-top:0">📦 صندوق التوصيل</h2><p id="crateInfo">السلعة وصلت</p><button id="openCrate">فتح الصندوق</button><button id="closeCrate" style="background:#d9e4e8;margin-right:6px">لاحقاً</button></div></div><div id="delivery"></div><div id="foodCard" style="display:none;position:fixed;inset:0;z-index:25;background:#061018b0;align-items:center;justify-content:center;padding:16px;color:#fff"><div style="width:min(320px,100%);background:#182a35;border:2px solid #f4b942;border-radius:18px;padding:18px;text-align:center"><h2 id="foodName" style="margin:0 0 8px;color:#ffd36c"></h2><div id="foodPrice" style="font-size:30px;font-weight:bold"></div><div id="foodInfo" style="margin:6px 0 12px"></div><div style="display:flex;gap:8px;justify-content:center"><button id="priceDown">− 5 دج</button><button id="priceUp">+ 5 دج</button><button id="foodClose" style="background:#d9e4e8">إغلاق</button></div></div></div><div class="customerPill">👥 الزبائن: <span id="customerCount">0</span></div><button id="manage">📦 المخزن والرفوف</button><div id="management"><div id="managementPanel"><h2>📦 غرفة المخزون والرفوف</h2><p>حدد ثمن كل منتج، ثم اضغط «حط في الرف» لعرضه للبيع. الأسعار بالدينار الجزائري.</p><div id="productList"></div><button id="closeManagement" style="width:100%;margin-top:12px;background:#d9e4e8">إغلاق</button></div></div><div id="shop"><div id="shopPanel"><h2>🛒 متجر المواد الغذائية</h2><p>اختار السلعة. التوصيل يوصل بعد 20 ثانية، وتحط الصناديق في الشارع قدام الحانوت. هز الصندوق وحطو في الرف.</p><div id="goods"></div><button id="closeShop">إغلاق</button></div></div>
 <div id="start"><div id="panel"><h1>DRID HANOUT</h1><p>النسخة المطوّرة من محاكي الحانوت الجزائري 3D<br>تجوّل، رتّب السلع، استقبل الزبائن وأدِر صندوق الدفع.</p><input id="name" maxlength="16" placeholder="اكتب اسمك" value="DRID"><button id="play">ابدأ اللعب ▶</button></div></div>
 <script>
 (function(){
@@ -387,7 +387,11 @@ function updateCustomers(dt){
    if(c.t>=2.2){c.phase=1;c.t=0;say('🛒 الزبون اختار سلعة وتوجّه لصندوق الحساب')}
    continue;
   }
-  const line={x:3.8,z:-2.4+Math.max(0,queueIndex)*.8};
+  // صفّ الحساب يتبع مكان كونطوار الدفع أينما نقله اللاعب
+  const line={
+   x:checkoutCounter.position.x,
+   z:checkoutCounter.position.z+1.15+Math.max(0,queueIndex)*.8
+  };
   if(c.phase===0&&!c.shelfTarget){
    // المحل فارغ: يدخل من الباب، يشوف، ويخرج
    if(walkTo(c,{x:0,z:5.6},dt,1.15))leaveEmpty(c);
@@ -470,12 +474,19 @@ function toggleFurnitureMode(){
  say(furnitureMode?'وضع حمل الأثاث: وجّه الكاميرا للمكتب أو الرف أو الثلاجة أو الكمبيوتر والمس الشاشة؛ تحرك ثم المس لوضعه':'تم إيقاف وضع نقل الأثاث');
 }
 document.getElementById('furnitureMode').onclick=toggleFurnitureMode;
+function rotateCarriedFurniture(){
+ if(!carryingFurniture){say('احمل قطعة أثاث أولاً ثم دوّرها');return}
+ carryingFurniture.rotation.y+=Math.PI/2;
+ say('↻ تم تدوير الأثاث 90°؛ تقدر تكمل حتى 360°');
+}
+document.getElementById('rotateFurniture').onclick=rotateCarriedFurniture;
 function furnitureTap(x,y){
  ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,-(y/innerHeight)*2+1),camera);
  if(carryingFurniture){
   const r=carryingFurniture;
-  const meta=movableFurniture.find(x=>x.root===r);r.position.y=meta?meta.baseY:0;if(meta)r.rotation.y=meta.baseRotation;
+  const meta=movableFurniture.find(x=>x.root===r);r.position.y=meta?meta.baseY:0;
   carryingFurniture=null;
+  document.getElementById('rotateFurniture').style.display='none';
   say('✅ تحط الأثاث في المكان الجديد');
   return true;
  }
@@ -485,6 +496,7 @@ function furnitureTap(x,y){
  while(root.parent&& !movableFurniture.some(x=>x.root===root))root=root.parent;
  if(!movableFurniture.some(x=>x.root===root))return true;
  carryingFurniture=root;
+ document.getElementById('rotateFurniture').style.display='block';
  root.position.y=1.15;
  say('✅ هزّيت '+(root.userData.furnitureLabel||'الأثاث')+'؛ تحرك للمكان الجديد والمس الشاشة لوضعه');
  return true;
