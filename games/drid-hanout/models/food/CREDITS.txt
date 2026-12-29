@@ -1,3 +1,7 @@
 Ultimate Food Pack / Bread - Quaternius (poly.pizza)
 carton.glb - Kenney (poly.pizza)
 cheese.glb - "Cheese" by bobbeh (poly.pizza) - check the license on the model page
+gate.glb - rollershutter_door (Blender model supplied by the user)
+shelf.glb - steel_frame_shelves_01 (Blender model supplied by the user)
+pc.glb - Alien Computer by sirkitree (poly.pizza) - check the license on the model page
+monitor.glb - Monitor by Poly by Google (poly.pizza) - CC-BY, credit required
